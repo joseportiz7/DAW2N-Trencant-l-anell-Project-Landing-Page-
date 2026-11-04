@@ -18,9 +18,16 @@ header {
     align-items: center;
     background-color: rgb(188, 185, 185);
 }
+
 /* Estils més detallats per a l'aligment */
-header nav { margin-left: auto; display: flex; gap: 10px; }
-header span { font-weight: bold; }
+header nav { 
+    margin-left: auto; display: flex; gap: 10px; 
+}
+
+header span {
+   font-weight: bold; 
+}
+
 header select, header button {
     padding: 8px 12px;
     border: 1px solid #bbb;
@@ -28,7 +35,9 @@ header select, header button {
     background: #f7f7f7;
     cursor: pointer;
 }
-#btn-escapepag { background: #bd1414; color: white; border: none; font-weight: bold; }
+#btn-escapepag { 
+    background: #bd1414; color: white; border: none; font-weight: bold; 
+}
 
 /* Main landing page */
 
@@ -72,6 +81,19 @@ section { padding: 48px 5%; }
     background: #eeeeee;
 }
 
+/* Targetes de com demanar ajuda */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #bbb;
+    border-left: 4px solid #999;  
+}
+
 section-4 {
     background: #eeeeee;
 }
@@ -79,6 +101,8 @@ section-4 {
 section-5 {
     background: #fafafa;
 }
+
+
 
 /* Ending */
 footer{
