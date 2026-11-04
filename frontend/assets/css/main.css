@@ -24,6 +24,10 @@ header nav {
     margin-left: auto; display: flex; gap: 10px; 
 }
 
+#desp-header-language {
+    margin-left: auto;
+}
+
 header span {
    font-weight: bold; 
 }
