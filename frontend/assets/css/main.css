@@ -12,35 +12,52 @@ body {
 h1, h2, h3 { color: #222; }
 /* Capçalera */
 header {
-    padding: 12px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
-    gap: 10px;
     align-items: center;
-    background-color: rgb(188, 185, 185);
+    gap: 12px;
+    padding: 12px 5%;
+    background-color: #f4f4f4;
+    border-bottom: 1px solid #d8d8d8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* Estils més detallats per a l'aligment */
-header nav { 
-    margin-left: auto; display: flex; gap: 10px; 
+header span {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: 0.3px;
+    margin-right: 8px;
+}
+
+header select,
+header button {
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #333;
+    border: 1px solid #c4c4c4;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+header select:hover,
+header button:hover {
+    border-color: #2a7f83;
 }
 
 #desp-header-language {
     margin-left: auto;
 }
 
-header span {
-   font-weight: bold; 
-}
-
-header select, header button {
-    padding: 8px 12px;
-    border: 1px solid #bbb;
-    border-radius: 6px;
-    background: #f7f7f7;
-    cursor: pointer;
-}
-#btn-escapepag { 
-    background: #bd1414; color: white; border: none; font-weight: bold; 
+#btn-escapepag {
+    background: #bd1414;
+    color: white;
+    border: none;
+    font-weight: 700;
 }
 
 /* Main landing page */
@@ -54,7 +71,12 @@ section { padding: 48px 5%; }
 
 /* Section 1, el HERO */
 .section-1 {
-    background: #6b6b6b;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url("../img/primerFons.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: white;
     height: auto;          
     padding: 60px 5%;
