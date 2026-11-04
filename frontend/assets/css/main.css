@@ -36,46 +36,51 @@ main {
     padding: 0 5%;
 }
 
+/* Espaiat lateral per a cada section */
+section { padding: 48px 5%; }
+
+/* Section 1, el HERO */
 .section-1 {
-    padding: 0 5%;
-    background-color: rgb(162, 162, 225);
-    width: 100%;
-    height: 400px;
+    background: #6b6b6b;
+    color: white;
+    height: auto;          
+    padding: 60px 5%;
 }
 
-.btns-section1 {
-    display: flex;
-    align-items: flex-start;
-}
+.section-1 h1 { color: white; font-size: 2.4rem; }
+.section-1 p  { max-width: 440px; }   
 
-.btn-section1-demanar-ajuda {
-    width: 195px;
-    height: 44px;
+.btns-section1 { gap: 14px; margin: 20px 0; }
+.btns-section1 button {
+    padding: 0 20px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
 }
-
-.btn-section1-vull-entendre-que-passa {
-    width: 228px;
-    height: 44px;
-}
+.btn-section1-demanar-ajuda { background: #999; color: white; border: none; }
+.btn-section1-vull-entendre-que-passa { background: transparent; color: white; border: 2px solid white; }
 
 .section-1-textextra {
     /* De moment ho deixaré buit per després personalitzar el meu estil */
 }
 
 .section-2 {
-
+    background: #f0f0f0;
 }
 
 .section-3 {
-
+    background: #eeeeee;
 }
 
 section-4 {
+    background: #eeeeee;
+}
 
+section-5 {
+    background: #fafafa;
 }
 
 /* Ending */
-
 footer{
     padding: 0 5%;
 }
