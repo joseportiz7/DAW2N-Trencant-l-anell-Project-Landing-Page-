@@ -30,34 +30,60 @@ header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    padding: 12px 5%;
-    background-color: #fff8ee;
-    border-bottom: 3px solid #faa43f;
-    box-shadow: 0 2px 10px rgba(31, 34, 56, 0.08);
+    gap: 14px;
+    padding: 14px 5%;
+    background-color: rgba(255, 248, 238, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #f0d5b3;
+    box-shadow: 0 4px 16px rgba(31, 34, 56, 0.06);
 }
+
+/* Ratlla fina de color a la vora de baix */
+header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, #f26659, #faa43f);
+}
+
+/* Logo + nom de la web */
+header img { width: 40px; height: 40px; }
 
 header span {
-    font-size: 1.2rem;
-    font-weight: 700;
+    margin-right: 6px;
+    padding-right: 20px;
+    border-right: 1px solid #f0d5b3;
+    font-size: 1.25rem;
+    font-weight: 800;
     color: #1f2238;
-    letter-spacing: 0.3px;
-    margin-right: 8px;
+    letter-spacing: 0.2px;
 }
 
+/* Desplegables en forma de píndola, amb fletxa pròpia */
 header select {
-    padding: 8px 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 9px 38px 9px 18px;
     font-family: inherit;
     font-size: 0.95rem;
+    font-weight: 600;
     color: #1f2238;
     border: 1px solid #f0d5b3;
-    border-radius: 10px;
-    background: #fff;
+    border-radius: 999px;
     cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f2238' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-header select:hover { border-color: #faa43f; }
+header select:hover {
+    border-color: #faa43f;
+    box-shadow: 0 2px 8px rgba(250, 164, 63, 0.25);
+}
 
+/* L'idioma i el botó Esc queden a la dreta */
 #desp-header-language { margin-left: auto; }
 
 /* Botons */
@@ -101,38 +127,61 @@ header select:focus-visible {
 .btn-danger { background: #c0283d; color: #fff; }
 .btn-danger:hover { background: #9d1e31; }
 
-/* Botó Esc (sortida ràpida) de la capçalera */
-#quick-exit,
-#btn-escapepag {
-    padding: 8px 14px;
+/* Botó "Mite o realitat?" de la capçalera */
+#btn-header-joc {
+    padding: 9px 22px;
     font-family: inherit;
     font-size: 0.95rem;
     font-weight: 700;
     line-height: 1.2;
-    background: #c0283d;
-    color: #fff;
+    color: #1f2238;
+    background: #faa43f;
     border: 2px solid transparent;
-    border-radius: 10px;
+    border-radius: 999px;
     cursor: pointer;
     transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
 }
 
-#quick-exit:hover,
-#btn-escapepag:hover {
-    background: #9d1e31;
+#btn-header-joc:hover {
+    background: #e8901f;
     transform: translateY(-1px);
     box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
 }
 
+/* Botó Esc (sortida ràpida): té forma de tecla del teclat */
+#quick-exit,
+#btn-escapepag {
+    padding: 8px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+    background: #c0283d;
+    border: none;
+    border-bottom: 3px solid #9d1e31;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#quick-exit:hover,
+#btn-escapepag:hover { background: #d03049; }
+
+#quick-exit:active,
+#btn-escapepag:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+}
+
+/* Anell de focus (teclat) */
+#btn-header-joc:focus-visible,
 #quick-exit:focus-visible,
 #btn-escapepag:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 2px;
     box-shadow: 0 0 0 6px #1f2238;
 }
-
-/* Botons més petits dins la capçalera */
-header .btn { padding: 8px 14px; }
 
 /* Pàgina principal */
 main { padding: 0; }
@@ -169,6 +218,34 @@ section.section-1 {
     flex-wrap: wrap;
     gap: 14px;
     margin: 20px 0;
+}
+
+/* Botons del hero (Vull demanar ajuda / Vull entendre el que passa) */
+.btns-section1 button {
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.btn-section1-demanar-ajuda { background: #faa43f; color: #1f2238; }
+.btn-section1-demanar-ajuda:hover { background: #e8901f; }
+
+.btn-section1-vull-entendre-que-passa { background: transparent; color: #fff; border-color: #fff; }
+.btn-section1-vull-entendre-que-passa:hover { background: #fff; color: #1f2238; }
+
+.btns-section1 button:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 34, 56, 0.3); }
+.btns-section1 button:active { transform: translateY(0); box-shadow: none; }
+
+.btns-section1 button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #1f2238;
 }
 
 /* Missatge d'emergència destacat */
@@ -221,10 +298,12 @@ footer {
     font-size: 0.9rem;
 }
 
-/* Pantalles petites (RESPONSIVE) */
+/* Pantalles petites */
 @media (max-width: 800px) {
     .cards { grid-template-columns: 1fr; }
     #desp-header-language { margin-left: 0; }
+    header { gap: 10px; }
+    header span { border-right: none; padding-right: 0; }
     section.section-1 {
         background-image:
             linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
