@@ -1,4 +1,5 @@
-/* Estils generals */
+/* general */
+
 * { box-sizing: border-box; }
 
 body {
@@ -11,7 +12,7 @@ body {
 
 h1, h2, h3 { color: #1f2238; line-height: 1.25; }
 
-/* Ratlla de color sota els títols h2 */
+/* ratlla de color sota els h2 */
 h2::after {
     content: "";
     display: block;
@@ -22,7 +23,26 @@ h2::after {
     background: #f26659;
 }
 
-/* Capçalera */
+main { padding: 0; }
+
+section { padding: 56px 5%; }
+
+/* anell de focus per als botons i desplegables (teclat) */
+.btn:focus-visible,
+header select:focus-visible,
+#btn-header-joc:focus-visible,
+#quick-exit:focus-visible,
+#btn-escapepag:focus-visible,
+.btns-section1 button:focus-visible,
+.joc-resposta:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #1f2238;
+}
+
+
+/* capçalera */
+
 header {
     position: sticky;
     top: 0;
@@ -38,7 +58,7 @@ header {
     box-shadow: 0 4px 16px rgba(31, 34, 56, 0.06);
 }
 
-/* Ratlla fina de color a la vora de baix */
+/* ratlla de color a la vora de baix */
 header::after {
     content: "";
     position: absolute;
@@ -49,9 +69,9 @@ header::after {
     background: linear-gradient(90deg, #f26659, #faa43f);
 }
 
-/* Logo + nom de la web */
 header img { width: 40px; height: 40px; }
 
+/* nom de la web */
 header span {
     margin-right: 6px;
     padding-right: 20px;
@@ -62,7 +82,7 @@ header span {
     letter-spacing: 0.2px;
 }
 
-/* Desplegables en forma de píndola, amb fletxa pròpia */
+/* desplegables */
 header select {
     appearance: none;
     -webkit-appearance: none;
@@ -83,51 +103,10 @@ header select:hover {
     box-shadow: 0 2px 8px rgba(250, 164, 63, 0.25);
 }
 
-/* L'idioma i el botó Esc queden a la dreta */
+/* l'idioma i l'esc queden a la dreta */
 #desp-header-language { margin-left: auto; }
 
-/* Botons */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 20px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1.2;
-    text-decoration: none;
-    border: 2px solid transparent;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s,
-                transform 0.1s, box-shadow 0.2s;
-}
-
-.btn:hover  { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2); }
-.btn:active { transform: translateY(0); box-shadow: none; }
-
-/* Anell de focus doble (es veu sobre fons clars i foscos) */
-.btn:focus-visible,
-header select:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 6px #1f2238;
-}
-
-/* Botó principal */
-.btn-primary { background: #faa43f; color: #1f2238; }
-.btn-primary:hover { background: #e8901f; }
-
-/* Botó secundari (sobre fons fosc) */
-.btn-outline { background: transparent; color: #fff; border-color: #fff; }
-.btn-outline:hover { background: #fff; color: #1f2238; }
-
-/* Botó de perill / sortida ràpida */
-.btn-danger { background: #c0283d; color: #fff; }
-.btn-danger:hover { background: #9d1e31; }
-
-/* Botó "Mite o realitat?" de la capçalera */
+/* botó "mite o realitat?" */
 #btn-header-joc {
     padding: 9px 22px;
     font-family: inherit;
@@ -148,7 +127,7 @@ header select:focus-visible {
     box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
 }
 
-/* Botó Esc (sortida ràpida): té forma de tecla del teclat */
+/* botó esc (forma de tecla) */
 #quick-exit,
 #btn-escapepag {
     padding: 8px 18px;
@@ -174,22 +153,45 @@ header select:focus-visible {
     border-bottom-width: 1px;
 }
 
-/* Anell de focus (teclat) */
-#btn-header-joc:focus-visible,
-#quick-exit:focus-visible,
-#btn-escapepag:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 6px #1f2238;
+
+/* botons comunos */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+                transform 0.1s, box-shadow 0.2s;
 }
 
-/* Pàgina principal */
-main { padding: 0; }
+.btn:hover  { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2); }
+.btn:active { transform: translateY(0); box-shadow: none; }
 
-section { padding: 56px 5%; }
+/* principal (taronja) */
+.btn-primary { background: #faa43f; color: #1f2238; }
+.btn-primary:hover { background: #e8901f; }
 
-/* Section 1 (HERO)
-   Fem servir "section.section-1" perquè les <option> del select
+/* secundari (sobre fons fosc) */
+.btn-outline { background: transparent; color: #fff; border-color: #fff; }
+.btn-outline:hover { background: #fff; color: #1f2238; }
+
+/* perill */
+.btn-danger { background: #c0283d; color: #fff; }
+.btn-danger:hover { background: #9d1e31; }
+
+
+/* pàgina principal */
+
+/* hero. posem "section.section-1" perquè les <option> del select
    també tenen la classe section-1 i no han de rebre aquest fons. */
 section.section-1 {
     min-height: 522px;
@@ -197,6 +199,8 @@ section.section-1 {
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
+    padding: 60px 5%;
+    color: #fff;
     background-image:
         linear-gradient(90deg,
             rgba(31, 34, 56, 0.88) 0%,
@@ -206,13 +210,12 @@ section.section-1 {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    color: #fff;
-    padding: 60px 5%;
 }
 
 .section-1 h1 { color: #fff; font-size: 2.6rem; margin: 0 0 12px; }
 .section-1 p  { max-width: 460px; font-size: 1.05rem; }
 
+/* botons del hero */
 .btns-section1 {
     display: flex;
     flex-wrap: wrap;
@@ -220,7 +223,6 @@ section.section-1 {
     margin: 20px 0;
 }
 
-/* Botons del hero (Vull demanar ajuda / Vull entendre el que passa) */
 .btns-section1 button {
     padding: 12px 24px;
     font-family: inherit;
@@ -233,22 +235,16 @@ section.section-1 {
     transition: background-color 0.2s, color 0.2s, transform 0.1s, box-shadow 0.2s;
 }
 
+.btns-section1 button:hover  { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 34, 56, 0.3); }
+.btns-section1 button:active { transform: translateY(0); box-shadow: none; }
+
 .btn-section1-demanar-ajuda { background: #faa43f; color: #1f2238; }
 .btn-section1-demanar-ajuda:hover { background: #e8901f; }
 
 .btn-section1-vull-entendre-que-passa { background: transparent; color: #fff; border-color: #fff; }
 .btn-section1-vull-entendre-que-passa:hover { background: #fff; color: #1f2238; }
 
-.btns-section1 button:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 34, 56, 0.3); }
-.btns-section1 button:active { transform: translateY(0); box-shadow: none; }
-
-.btns-section1 button:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 6px #1f2238;
-}
-
-/* Missatge d'emergència destacat */
+/* missatge d'emergència */
 .section-1-textextra {
     font-weight: 600;
     padding-left: 12px;
@@ -256,15 +252,15 @@ section.section-1 {
 }
 .section-1-textextra b { color: #faa43f; font-size: 1.15em; }
 
-/* Fons de les seccions */
+/* fons de la resta de seccions */
 section.section-2 { background: #fdf3e4; }
 section.section-3 { background: #fbe3c6; }
 section.section-4 { background: #fdf3e4; }
 
-section.section-4 li::marker { color: #f26659; font-weight: 700; }
 section.section-4 li { margin-bottom: 8px; }
+section.section-4 li::marker { color: #f26659; font-weight: 700; }
 
-/* Targetes */
+/* targetes */
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -288,8 +284,138 @@ section.section-4 li { margin-bottom: 8px; }
 .card h3 { margin-top: 0; }
 .card:nth-child(2) { border-left-color: #faa43f; }
 .card:nth-child(3) { border-left-color: #1d634f; }
+/* pàgina del joc */
 
-/* Peu de pàgina */
+/* hero del joc */
+section.joc-hero {
+    min-height: 522px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 5%;
+    color: #fff;
+    background-image:
+        linear-gradient(90deg,
+            rgba(31, 34, 56, 0.88) 0%,
+            rgba(31, 34, 56, 0.6) 28%,
+            rgba(31, 34, 56, 0) 52%),
+        url("../img/fonsJoc.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.joc-hero h1 { color: #fff; font-size: 2.6rem; margin: 0 0 12px; }
+.joc-hero p  { max-width: 460px; margin: 0 0 20px; font-size: 1.05rem; }
+
+/* zona del joc */
+section.joc-quiz {
+    background: #fbe3c6;
+    padding: 56px 5% 72px;
+}
+
+.joc-targeta {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #f0d5b3;
+    border-top: 5px solid #f26659;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(31, 34, 56, 0.1);
+}
+
+/* progrés ("afirmació 1 de 5" + barra) */
+.joc-progres {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #3d3a4f;
+}
+
+.joc-barra {
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+    background: #f0d5b3;
+    border-radius: 4px;
+}
+
+/* l'amplada (20%, 40%...) es canvia des de l'html o el js */
+.joc-barra-omple {
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(90deg, #f26659, #faa43f);
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+/* afirmació */
+.joc-pregunta {
+    margin: 22px 0 24px;
+    font-size: 1.5rem;
+    color: #1f2238;
+}
+
+.joc-pregunta::after { display: none; }
+
+/* botons mite / realitat */
+.joc-respostes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.joc-resposta {
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2238;
+    background: #fff;
+    border: 2px solid #f0d5b3;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.joc-resposta:hover {
+    background: #fdf3e4;
+    border-color: #faa43f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(31, 34, 56, 0.12);
+}
+
+.joc-resposta:active { transform: translateY(0); box-shadow: none; }
+
+/* quan ja s'ha respost, els botons es bloquegen */
+.joc-resposta:disabled {
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+
+/* classes que s'afegeixen amb js al botó triat */
+.joc-resposta.correcte   { background: #e3f1ec; border-color: #1d634f; color: #1d634f; }
+.joc-resposta.incorrecte { background: #fbe4e7; border-color: #c0283d; color: #9d1e31; }
+
+/* explicació després de respondre */
+.joc-feedback {
+    margin-top: 22px;
+    padding: 16px 18px;
+    background: #fdf3e4;
+    border-left: 5px solid #faa43f;
+    border-radius: 10px;
+}
+
+.joc-feedback[hidden] { display: none; }
+.joc-feedback p { margin: 0 0 14px; }
+.joc-feedback strong { color: #1f2238; }
+
+/* peu de pàgina */
 footer {
     padding: 24px 5%;
     background: #1f2238;
@@ -298,16 +424,31 @@ footer {
     font-size: 0.9rem;
 }
 
-/* Pantalles petites */
+/* pantalles petites */
 @media (max-width: 800px) {
-    .cards { grid-template-columns: 1fr; }
-    #desp-header-language { margin-left: 0; }
     header { gap: 10px; }
     header span { border-right: none; padding-right: 0; }
+    #desp-header-language { margin-left: 0; }
+
     section.section-1 {
         background-image:
             linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
             url("../img/primerFons.png");
     }
     .section-1 h1 { font-size: 2rem; }
+
+    .cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    section.joc-hero {
+        background-image:
+            linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
+            url("../img/fonsJoc.png");
+    }
+    .joc-hero h1 { font-size: 2rem; }
+
+    .joc-targeta { padding: 20px; }
+    .joc-pregunta { font-size: 1.25rem; }
+    .joc-respostes { grid-template-columns: 1fr; }
 }
