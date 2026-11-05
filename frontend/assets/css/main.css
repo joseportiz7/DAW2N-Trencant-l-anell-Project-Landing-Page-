@@ -1,136 +1,234 @@
-/* Estils al total */
+/* Estils generals */
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
     font-family: system-ui, sans-serif;
-    background-color: #f0f0f0;
-    color: #555;
+    background-color: #fdf3e4;
+    color: #3d3a4f;
     line-height: 1.6;
 }
 
-h1, h2, h3 { color: #222; }
+h1, h2, h3 { color: #1f2238; line-height: 1.25; }
+
+/* Ratlla de color sota els títols h2 */
+h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background: #f26659;
+}
+
 /* Capçalera */
 header {
     position: sticky;
     top: 0;
     z-index: 10;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
     padding: 12px 5%;
-    background-color: #f4f4f4;
-    border-bottom: 1px solid #d8d8d8;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background-color: #fff8ee;
+    border-bottom: 3px solid #faa43f;
+    box-shadow: 0 2px 10px rgba(31, 34, 56, 0.08);
 }
 
 header span {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #222;
+    color: #1f2238;
     letter-spacing: 0.3px;
     margin-right: 8px;
 }
 
-header select,
-header button {
+header select {
     padding: 8px 14px;
     font-family: inherit;
     font-size: 0.95rem;
-    color: #333;
-    border: 1px solid #c4c4c4;
-    border-radius: 8px;
+    color: #1f2238;
+    border: 1px solid #f0d5b3;
+    border-radius: 10px;
     background: #fff;
     cursor: pointer;
 }
 
-header select:hover,
-header button:hover {
-    border-color: #2a7f83;
-}
+header select:hover { border-color: #faa43f; }
 
-#desp-header-language {
-    margin-left: auto;
-}
+#desp-header-language { margin-left: auto; }
 
-#quick-exit {
-    background: #bd1414;
-    color: white;
-    border: none;
+/* Botons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 0.95rem;
     font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+                transform 0.1s, box-shadow 0.2s;
 }
 
-/* Main landing page */
+.btn:hover  { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2); }
+.btn:active { transform: translateY(0); box-shadow: none; }
 
-main {
-    padding: 0 5%;
+/* Anell de focus doble (es veu sobre fons clars i foscos) */
+.btn:focus-visible,
+header select:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #1f2238;
 }
 
-/* Espaiat lateral per a cada section */
-section { padding: 48px 5%; }
+/* Botó principal */
+.btn-primary { background: #faa43f; color: #1f2238; }
+.btn-primary:hover { background: #e8901f; }
 
-/* Section 1, el HERO */
-.section-1 {
+/* Botó secundari (sobre fons fosc) */
+.btn-outline { background: transparent; color: #fff; border-color: #fff; }
+.btn-outline:hover { background: #fff; color: #1f2238; }
+
+/* Botó de perill / sortida ràpida */
+.btn-danger { background: #c0283d; color: #fff; }
+.btn-danger:hover { background: #9d1e31; }
+
+/* Botó Esc (sortida ràpida) de la capçalera */
+#quick-exit,
+#btn-escapepag {
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    background: #c0283d;
+    color: #fff;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+#quick-exit:hover,
+#btn-escapepag:hover {
+    background: #9d1e31;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
+}
+
+#quick-exit:focus-visible,
+#btn-escapepag:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #1f2238;
+}
+
+/* Botons més petits dins la capçalera */
+header .btn { padding: 8px 14px; }
+
+/* Pàgina principal */
+main { padding: 0; }
+
+section { padding: 56px 5%; }
+
+/* Section 1 (HERO)
+   Fem servir "section.section-1" perquè les <option> del select
+   també tenen la classe section-1 i no han de rebre aquest fons. */
+section.section-1 {
+    min-height: 522px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
     background-image:
-        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        linear-gradient(90deg,
+            rgba(31, 34, 56, 0.88) 0%,
+            rgba(31, 34, 56, 0.6) 28%,
+            rgba(31, 34, 56, 0) 52%),
         url("../img/primerFons.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    color: white;
-    height: 522;          
+    color: #fff;
     padding: 60px 5%;
 }
 
-.section-1 h1 { color: white; font-size: 2.4rem; }
-.section-1 p  { max-width: 440px; }   
+.section-1 h1 { color: #fff; font-size: 2.6rem; margin: 0 0 12px; }
+.section-1 p  { max-width: 460px; font-size: 1.05rem; }
 
-.btns-section1 { gap: 14px; margin: 20px 0; }
-.btns-section1 button {
-    padding: 0 20px;
-    font-weight: bold;
-    border-radius: 6px;
-    cursor: pointer;
+.btns-section1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0;
 }
-.btn-section1-demanar-ajuda { background: #999; color: white; border: none; }
-.btn-section1-vull-entendre-que-passa { background: transparent; color: white; border: 2px solid white; }
 
+/* Missatge d'emergència destacat */
 .section-1-textextra {
-    /* De moment ho deixaré buit per després personalitzar el meu estil */
+    font-weight: 600;
+    padding-left: 12px;
+    border-left: 4px solid #faa43f;
 }
+.section-1-textextra b { color: #faa43f; font-size: 1.15em; }
 
-.section-2 {
-    background: #f0f0f0;
-}
+/* Fons de les seccions */
+section.section-2 { background: #fdf3e4; }
+section.section-3 { background: #fbe3c6; }
+section.section-4 { background: #fdf3e4; }
 
-.section-3 {
-    background: #eeeeee;
-}
+section.section-4 li::marker { color: #f26659; font-weight: 700; }
+section.section-4 li { margin-bottom: 8px; }
 
-/* Targetes de com demanar ajuda */
+/* Targetes */
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 20px;
 }
+
 .card {
-    background: white;
-    padding: 20px;
-    border: 1px solid #bbb;
-    border-left: 4px solid #999;  
+    background: #fff;
+    padding: 22px;
+    border: 1px solid #f0d5b3;
+    border-left: 5px solid #f26659;
+    border-radius: 10px;
+    transition: transform 0.15s, box-shadow 0.15s;
 }
 
-section-4 {
-    background: #eeeeee;
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(31, 34, 56, 0.12);
 }
 
-section-5 {
-    background: #fafafa;
+.card h3 { margin-top: 0; }
+.card:nth-child(2) { border-left-color: #faa43f; }
+.card:nth-child(3) { border-left-color: #1d634f; }
+
+/* Peu de pàgina */
+footer {
+    padding: 24px 5%;
+    background: #1f2238;
+    color: #fdf3e4;
+    text-align: center;
+    font-size: 0.9rem;
 }
 
-
-
-/* Ending */
-footer{
-    padding: 0 5%;
+/* Pantalles petites (RESPONSIVE) */
+@media (max-width: 800px) {
+    .cards { grid-template-columns: 1fr; }
+    #desp-header-language { margin-left: 0; }
+    section.section-1 {
+        background-image:
+            linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
+            url("../img/primerFons.png");
+    }
+    .section-1 h1 { font-size: 2rem; }
 }
