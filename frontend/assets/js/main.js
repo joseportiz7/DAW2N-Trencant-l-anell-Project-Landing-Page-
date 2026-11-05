@@ -21,7 +21,7 @@ function quickExit() {
   window.location.replace(EXIT_URL);
 }
 
-document.getElementById("quick-exit").addEventListener("click", quickExit);
+
 
 // Llegim la tecla i sortim de la web
 document.addEventListener("keydown", (event) => {

@@ -300,10 +300,22 @@ footer {
 
 /* Pantalles petites */
 @media (max-width: 800px) {
-    .cards { grid-template-columns: 1fr; }
-    #desp-header-language { margin-left: 0; }
-    header { gap: 10px; }
-    header span { border-right: none; padding-right: 0; }
+    .cards { 
+        grid-template-columns: 1fr; 
+    }
+    
+    #desp-header-language { 
+        margin-left: 0; 
+    }
+    
+    header { 
+        gap: 10px; 
+    }
+    
+    header span { 
+        border-right: none; padding-right: 0; 
+    }
+    
     section.section-1 {
         background-image:
             linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
