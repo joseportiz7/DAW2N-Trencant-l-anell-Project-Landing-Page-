@@ -1,58 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/joc.css">
-    <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/css/joc.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
     <title>Mite o realitat? | Canviem la mirada</title>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <img src="assets/img/logo.svg" width="40" height="40" alt="Logo de Canviem la mirada">
-        <span>Canviem la mirada</span>
-        <button id="btn-header-joc">Mite o realitat?</button>
-        <select id="desp-header-language">
-            <option id="español">español</option>
-        </select>
-        <button id="btn-escapepag">Esc</button>
+      <img
+        src="assets/img/logo.svg"
+        width="40"
+        height="40"
+        alt="Logo de Canviem la mirada"
+      />
+      <span>Canviem la mirada</span>
+      <button id="btn-header-joc">Mite o realitat?</button>
+      <select id="desp-header-language">
+        <option id="español">español</option>
+      </select>
+      <button id="quick-exit">Esc</button>
     </header>
 
     <main>
-        <!-- Títol i explicació -->
-        <section class="joc-hero">
-            <h1>Joc: mite o realitat?</h1>
-            <p>5 afirmacions. Tria si són un mite o una realitat i et direm per què. Sense temps ni pressa, i sense desar res: ni les respostes ni la puntuació.</p>
-            <a class="btn btn-outline" href="main.html">Tornar a l'inici</a>
-        </section>
+      <!-- Títol i explicació -->
+      <section class="joc-hero">
+        <h1>Joc: mite o realitat?</h1>
+        <p>
+          5 afirmacions. Tria si són un mite o una realitat i et direm per què.
+          Sense temps ni pressa, i sense desar res: ni les respostes ni la
+          puntuació.
+        </p>
+        <a class="btn btn-outline" href="main.html">Tornar a l'inici</a>
+      </section>
 
-        <!-- Zona del joc -->
-        <section class="joc-quiz">
-            <div class="joc-targeta">
-                <div class="joc-progres">
-                    <span>Afirmació 1 de 5</span>
-                    <div class="joc-barra"><div class="joc-barra-omple"></div></div>
-                </div>
+      <!-- Zona del joc -->
+      <section class="joc-quiz">
+        <div class="joc-targeta">
+          <div class="joc-progres">
+            <span>Afirmació 1 de 5</span>
+            <div class="joc-barra"><div class="joc-barra-omple"></div></div>
+          </div>
 
-                <h2 class="joc-pregunta">Un matrimoni forçat és el mateix que un matrimoni concertat.</h2>
+          <h2 class="joc-pregunta">
+            Un matrimoni forçat és el mateix que un matrimoni concertat.
+          </h2>
 
-                <div class="joc-respostes">
-                    <button class="joc-resposta" type="button">Mite</button>
-                    <button class="joc-resposta" type="button">Realitat</button>
-                </div>
+          <div class="joc-respostes">
+            <button class="joc-resposta" type="button">Mite</button>
+            <button class="joc-resposta" type="button">Realitat</button>
+          </div>
 
-                <!-- Es mostra després de respondre (treu l'atribut hidden) -->
-                <div class="joc-feedback" hidden>
-                    <p><strong>Mite.</strong> En un matrimoni concertat les dues persones accepten lliurement. En un de forçat, almenys una no ha pogut triar.</p>
-                    <button class="btn btn-primary" type="button">Següent</button>
-                </div>
-            </div>
-        </section>
+          <!-- Es mostra després de respondre (treu l'atribut hidden) -->
+          <div class="joc-feedback" hidden>
+            <p>
+              <strong>Mite.</strong> En un matrimoni concertat les dues persones
+              accepten lliurement. En un de forçat, almenys una no ha pogut
+              triar.
+            </p>
+            <button class="btn btn-primary" type="button">Següent</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
-        <p>Aquesta web no fa servir rastrejadors ni xarxes socials incrustades.</p>
+      <p>
+        Aquesta web no fa servir rastrejadors ni xarxes socials incrustades.
+      </p>
     </footer>
-</body>
+  </body>
 </html>
