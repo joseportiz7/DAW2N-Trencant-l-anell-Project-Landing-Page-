@@ -1,325 +1,444 @@
 /* Estils generals */
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    background-color: #fdf3e4;
-    color: #3d3a4f;
-    line-height: 1.6;
+* {
+  box-sizing: border-box;
 }
 
-h1, h2, h3 { color: #1f2238; line-height: 1.25; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: #fdf3e4;
+  color: #3d3a4f;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: #1f2238;
+  line-height: 1.25;
+}
 
 /* Ratlla de color sota els títols h2 */
 h2::after {
-    content: "";
-    display: block;
-    width: 48px;
-    height: 4px;
-    margin-top: 10px;
-    border-radius: 2px;
-    background: #f26659;
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: #f26659;
 }
 
 /* Capçalera */
 header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 5%;
-    background-color: rgba(255, 248, 238, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid #f0d5b3;
-    box-shadow: 0 4px 16px rgba(31, 34, 56, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 5%;
+  background-color: rgba(255, 248, 238, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f0d5b3;
+  box-shadow: 0 4px 16px rgba(31, 34, 56, 0.06);
 }
 
 /* Ratlla fina de color a la vora de baix */
 header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 3px;
-    background: linear-gradient(90deg, #f26659, #faa43f);
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: linear-gradient(90deg, #f26659, #faa43f);
 }
 
 /* Logo + nom de la web */
-header img { width: 40px; height: 40px; }
+header img {
+  width: 40px;
+  height: 40px;
+}
 
 header span {
-    margin-right: 6px;
-    padding-right: 20px;
-    border-right: 1px solid #f0d5b3;
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #1f2238;
-    letter-spacing: 0.2px;
+  margin-right: 6px;
+  padding-right: 20px;
+  border-right: 1px solid #f0d5b3;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1f2238;
+  letter-spacing: 0.2px;
 }
 
 /* Desplegables en forma de píndola, amb fletxa pròpia */
 header select {
-    appearance: none;
-    -webkit-appearance: none;
-    padding: 9px 38px 9px 18px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #1f2238;
-    border: 1px solid #f0d5b3;
-    border-radius: 999px;
-    cursor: pointer;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f2238' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
-    transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 9px 38px 9px 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1f2238;
+  border: 1px solid #f0d5b3;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f2238' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 header select:hover {
-    border-color: #faa43f;
-    box-shadow: 0 2px 8px rgba(250, 164, 63, 0.25);
+  border-color: #faa43f;
+  box-shadow: 0 2px 8px rgba(250, 164, 63, 0.25);
 }
 
 /* L'idioma i el botó Esc queden a la dreta */
-#desp-header-language { margin-left: auto; }
+#desp-header-language {
+  margin-left: auto;
+}
+
+/* Fix per al tamany del header */
+header a {
+  display: flex;
+}
+
+header img {
+  display: block;
+}
 
 /* Botons */
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 20px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1.2;
-    text-decoration: none;
-    border: 2px solid transparent;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s,
-                transform 0.1s, box-shadow 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.1s,
+    box-shadow 0.2s;
 }
 
-.btn:hover  { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2); }
-.btn:active { transform: translateY(0); box-shadow: none; }
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
 
 /* Anell de focus doble (es veu sobre fons clars i foscos) */
 .btn:focus-visible,
 header select:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 6px #1f2238;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1f2238;
 }
 
 /* Botó principal */
-.btn-primary { background: #faa43f; color: #1f2238; }
-.btn-primary:hover { background: #e8901f; }
+.btn-primary {
+  background: #faa43f;
+  color: #1f2238;
+}
+.btn-primary:hover {
+  background: #e8901f;
+}
 
 /* Botó secundari (sobre fons fosc) */
-.btn-outline { background: transparent; color: #fff; border-color: #fff; }
-.btn-outline:hover { background: #fff; color: #1f2238; }
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+.btn-outline:hover {
+  background: #fff;
+  color: #1f2238;
+}
 
 /* Botó de perill / sortida ràpida */
-.btn-danger { background: #c0283d; color: #fff; }
-.btn-danger:hover { background: #9d1e31; }
+.btn-danger {
+  background: #c0283d;
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #9d1e31;
+}
 
 /* Botó "Mite o realitat?" de la capçalera */
 #btn-header-joc {
-    padding: 9px 22px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #1f2238;
-    background: #faa43f;
-    border: 2px solid transparent;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  padding: 9px 22px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1f2238;
+  background: #faa43f;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s,
+    box-shadow 0.2s;
 }
 
 #btn-header-joc:hover {
-    background: #e8901f;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
+  background: #e8901f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
 }
 
 /* Botó Esc (sortida ràpida): té forma de tecla del teclat */
 #quick-exit,
 #btn-escapepag {
-    padding: 8px 18px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: #fff;
-    background: #c0283d;
-    border: none;
-    border-bottom: 3px solid #9d1e31;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: #c0283d;
+  border: none;
+  border-bottom: 3px solid #9d1e31;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
 }
 
 #quick-exit:hover,
-#btn-escapepag:hover { background: #d03049; }
+#btn-escapepag:hover {
+  background: #d03049;
+}
 
 #quick-exit:active,
 #btn-escapepag:active {
-    transform: translateY(2px);
-    border-bottom-width: 1px;
+  transform: translateY(2px);
+  border-bottom-width: 1px;
 }
 
 /* Anell de focus (teclat) */
 #btn-header-joc:focus-visible,
 #quick-exit:focus-visible,
 #btn-escapepag:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 6px #1f2238;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1f2238;
 }
 
 /* Pàgina principal */
-main { padding: 0; }
+main {
+  padding: 0;
+}
 
-section { padding: 56px 5%; }
+section {
+  padding: 56px 5%;
+}
 
 /* Section 1 (HERO)
    Fem servir "section.section-1" perquè les <option> del select
    també tenen la classe section-1 i no han de rebre aquest fons. */
 section.section-1 {
-    min-height: 522px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    background-image:
-        linear-gradient(90deg,
-            rgba(31, 34, 56, 0.88) 0%,
-            rgba(31, 34, 56, 0.6) 28%,
-            rgba(31, 34, 56, 0) 52%),
-        url("../img/primerFons.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: #fff;
-    padding: 60px 5%;
+  min-height: 522px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(31, 34, 56, 0.88) 0%,
+      rgba(31, 34, 56, 0.6) 28%,
+      rgba(31, 34, 56, 0) 52%
+    ),
+    url("../img/primerFons.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  padding: 60px 5%;
 }
 
-.section-1 h1 { color: #fff; font-size: 2.6rem; margin: 0 0 12px; }
-.section-1 p  { max-width: 460px; font-size: 1.05rem; }
+.section-1 h1 {
+  color: #fff;
+  font-size: 2.6rem;
+  margin: 0 0 12px;
+}
+.section-1 p {
+  max-width: 460px;
+  font-size: 1.05rem;
+}
 
 .btns-section1 {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 20px 0;
 }
 
 /* Botons del hero (Vull demanar ajuda / Vull entendre el que passa) */
 .btns-section1 button {
-    padding: 12px 24px;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.2;
-    border: 2px solid transparent;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s, transform 0.1s, box-shadow 0.2s;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.1s,
+    box-shadow 0.2s;
 }
 
-.btn-section1-demanar-ajuda { background: #faa43f; color: #1f2238; }
-.btn-section1-demanar-ajuda:hover { background: #e8901f; }
+.btn-section1-demanar-ajuda {
+  background: #faa43f;
+  color: #1f2238;
+}
+.btn-section1-demanar-ajuda:hover {
+  background: #e8901f;
+}
 
-.btn-section1-vull-entendre-que-passa { background: transparent; color: #fff; border-color: #fff; }
-.btn-section1-vull-entendre-que-passa:hover { background: #fff; color: #1f2238; }
+.btn-section1-vull-entendre-que-passa {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+.btn-section1-vull-entendre-que-passa:hover {
+  background: #fff;
+  color: #1f2238;
+}
 
-.btns-section1 button:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 34, 56, 0.3); }
-.btns-section1 button:active { transform: translateY(0); box-shadow: none; }
+.btns-section1 button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.3);
+}
+.btns-section1 button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
 
 .btns-section1 button:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 6px #1f2238;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1f2238;
 }
 
 /* Missatge d'emergència destacat */
 .section-1-textextra {
-    font-weight: 600;
-    padding-left: 12px;
-    border-left: 4px solid #faa43f;
+  font-weight: 600;
+  padding-left: 12px;
+  border-left: 4px solid #faa43f;
 }
-.section-1-textextra b { color: #faa43f; font-size: 1.15em; }
+.section-1-textextra b {
+  color: #faa43f;
+  font-size: 1.15em;
+}
 
 /* Fons de les seccions */
-section.section-2 { background: #fdf3e4; }
-section.section-3 { background: #fbe3c6; }
-section.section-4 { background: #fdf3e4; }
+section.section-2 {
+  background: #fdf3e4;
+}
+section.section-3 {
+  background: #fbe3c6;
+}
+section.section-4 {
+  background: #fdf3e4;
+}
 
-section.section-4 li::marker { color: #f26659; font-weight: 700; }
-section.section-4 li { margin-bottom: 8px; }
+section.section-4 li::marker {
+  color: #f26659;
+  font-weight: 700;
+}
+section.section-4 li {
+  margin-bottom: 8px;
+}
 
 /* Targetes */
 .cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
 .card {
-    background: #fff;
-    padding: 22px;
-    border: 1px solid #f0d5b3;
-    border-left: 5px solid #f26659;
-    border-radius: 10px;
-    transition: transform 0.15s, box-shadow 0.15s;
+  background: #fff;
+  padding: 22px;
+  border: 1px solid #f0d5b3;
+  border-left: 5px solid #f26659;
+  border-radius: 10px;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
 
 .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(31, 34, 56, 0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(31, 34, 56, 0.12);
 }
 
-.card h3 { margin-top: 0; }
-.card:nth-child(2) { border-left-color: #faa43f; }
-.card:nth-child(3) { border-left-color: #1d634f; }
+.card h3 {
+  margin-top: 0;
+}
+.card:nth-child(2) {
+  border-left-color: #faa43f;
+}
+.card:nth-child(3) {
+  border-left-color: #1d634f;
+}
 
 /* Peu de pàgina */
 footer {
-    padding: 24px 5%;
-    background: #1f2238;
-    color: #fdf3e4;
-    text-align: center;
-    font-size: 0.9rem;
+  padding: 24px 5%;
+  background: #1f2238;
+  color: #fdf3e4;
+  text-align: center;
+  font-size: 0.9rem;
 }
 
 /* Pantalles petites */
 @media (max-width: 800px) {
-    .cards { 
-        grid-template-columns: 1fr; 
-    }
-    
-    #desp-header-language { 
-        margin-left: 0; 
-    }
-    
-    header { 
-        gap: 10px; 
-    }
-    
-    header span { 
-        border-right: none; padding-right: 0; 
-    }
-    
-    section.section-1 {
-        background-image:
-            linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
-            url("../img/primerFons.png");
-    }
-    .section-1 h1 { font-size: 2rem; }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  #desp-header-language {
+    margin-left: 0;
+  }
+
+  header {
+    gap: 10px;
+  }
+
+  header span {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  section.section-1 {
+    background-image:
+      linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
+      url("../img/primerFons.png");
+  }
+  .section-1 h1 {
+    font-size: 2rem;
+  }
 }

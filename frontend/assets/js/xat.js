@@ -103,5 +103,6 @@
     reinicia.focus();
   }
 
+  initSortidaRapida();
   mostrarEscena(0);
 })();

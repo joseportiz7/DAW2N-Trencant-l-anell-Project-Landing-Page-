@@ -119,6 +119,15 @@ header select:hover {
   box-shadow: 0 2px 8px rgba(250, 164, 63, 0.25);
 }
 
+/* Fix per al tamany del header */
+header a {
+  display: flex;
+}
+
+header img {
+  display: block;
+}
+
 /* l'idioma i l'esc queden a la dreta */
 #desp-header-language {
   margin-left: auto;
@@ -596,6 +605,9 @@ footer {
   }
   #desp-header-language {
     margin-left: 0;
+  }
+  #quick-exit {
+    margin-left: auto;
   }
 
   section.section-1 {

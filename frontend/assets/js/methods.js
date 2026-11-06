@@ -14,6 +14,7 @@ function quickExit() {
   window.location.replace(EXIT_URL);
 }
 
+// Funció per a sortir del joc, li fem la crida desde xat.js
 function initSortidaRapida() {
   var boto = document.getElementById("quick-exit");
   if (boto) boto.addEventListener("click", quickExit);
