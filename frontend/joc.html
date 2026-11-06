@@ -36,31 +36,24 @@
       </section>
 
       <!-- Zona del joc -->
-      <section class="joc-quiz">
+      <section class="joc-xat" id="xat">
         <div class="joc-targeta">
+          <h2>El xat que no hauries d'ignorar</h2>
+          <p>
+            En aquest joc, tu ets la Laia. Viuràs la història en primera persona
+            i hauràs de prendre decisions. Cada resposta et farà avançar fins a
+            descobrir com pots demanar ajuda.
+          </p>
+
           <div class="joc-progres">
-            <span>Afirmació 1 de 5</span>
-            <div class="joc-barra"><div class="joc-barra-omple"></div></div>
+            <span id="xat-progres-text"></span>
+            <div class="joc-barra">
+              <div class="joc-barra-omple" id="xat-barra"></div>
+            </div>
           </div>
 
-          <h2 class="joc-pregunta">
-            Un matrimoni forçat és el mateix que un matrimoni concertat.
-          </h2>
-
-          <div class="joc-respostes">
-            <button class="joc-resposta" type="button">Mite</button>
-            <button class="joc-resposta" type="button">Realitat</button>
-          </div>
-
-          <!-- Es mostra després de respondre (treu l'atribut hidden) -->
-          <div class="joc-feedback" hidden>
-            <p>
-              <strong>Mite.</strong> En un matrimoni concertat les dues persones
-              accepten lliurement. En un de forçat, almenys una no ha pogut
-              triar.
-            </p>
-            <button class="btn btn-primary" type="button">Següent</button>
-          </div>
+          <div class="xat-fil" id="xat-fil" role="log" aria-live="polite"></div>
+          <div class="xat-opcions" id="xat-opcions"></div>
         </div>
       </section>
     </main>
