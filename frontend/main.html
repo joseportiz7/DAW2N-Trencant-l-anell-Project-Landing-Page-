@@ -22,14 +22,10 @@
 
       <select id="desp-header-sobrenos">
         <option value="" selected disabled hidden>Sobre Nosaltres</option>
-        <option id="que-es" class="section-1">Què és?</option>
-        <option id="com-demanar-ajuda" class="section-2">
-          Com demanar ajuda
-        </option>
-        <option id="recursos" class="section-3">Recursos</option>
-        <option id="navega-amb-seguretat" class="section-4">
-          Navegar amb seguretat
-        </option>
+        <option value="que-es">Què és?</option>
+        <option value="com-demanar-ajuda">Com demanar ajuda</option>
+        <option value="recursos">Recursos</option>
+        <option value="navega-amb-seguretat">Navegar amb seguretat</option>
       </select>
 
       <button
@@ -58,8 +54,16 @@
           ajuda amb seguretat.
         </p>
         <div class="btns-section1">
-          <button class="btn-section1-demanar-ajuda">Vull demanar ajuda</button>
-          <button class="btn-section1-vull-entendre-que-passa">
+          <button
+            class="btn-section1-demanar-ajuda"
+            data-scroll="com-demanar-ajuda"
+          >
+            Vull demanar ajuda
+          </button>
+          <button
+            class="btn-section1-vull-entendre-que-passa"
+            data-scroll="que-es"
+          >
             Vull entendre el que passa
           </button>
         </div>
@@ -68,7 +72,7 @@
         </p>
       </section>
 
-      <section class="section-2">
+      <section class="section-2" id="que-es">
         <h2>Què és un matrimoni forçat?</h2>
         <p>
           És un matrimoni en què una de les persones, o les dues, no ha pogut
@@ -81,7 +85,7 @@
         </p>
       </section>
 
-      <section class="section-3">
+      <section class="section-3" id="com-demanar-ajuda">
         <h2>Com demanar ajuda</h2>
         <div class="cards">
           <div class="card">
@@ -108,7 +112,7 @@
         </div>
       </section>
 
-      <section class="section-4">
+      <section class="section-4" id="navega-amb-seguretat">
         <h2>Navegar amb seguretat</h2>
         <ul>
           <li>
