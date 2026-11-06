@@ -41,7 +41,6 @@ section {
 /* anell de focus per als botons i desplegables (teclat) */
 .btn:focus-visible,
 header select:focus-visible,
-#btn-header-joc:focus-visible,
 #quick-exit:focus-visible,
 #btn-escapepag:focus-visible,
 .btns-section1 button:focus-visible,
@@ -123,30 +122,6 @@ header select:hover {
 /* l'idioma i l'esc queden a la dreta */
 #desp-header-language {
   margin-left: auto;
-}
-
-/* botó "mite o realitat?" */
-#btn-header-joc {
-  padding: 9px 22px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #1f2238;
-  background: #faa43f;
-  border: 2px solid transparent;
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    transform 0.1s,
-    box-shadow 0.2s;
-}
-
-#btn-header-joc:hover {
-  background: #e8901f;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
 }
 
 /* botó esc (forma de tecla) */

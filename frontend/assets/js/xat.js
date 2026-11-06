@@ -1,5 +1,8 @@
 // Inici del joc
 
+// Aquest fitxer és la mecànica principal feta servir a la pagina del joc, fem servir el fitxer xat-data.js
+// per indexar el contingut de la historia a partir de la informació de l'array que ens proporciona
+
 (function () {
   "use strict";
 
@@ -11,6 +14,7 @@
   var barra = document.getElementById("xat-barra");
   var index = 0;
 
+  // Funcionament del joc en general
   function afegir(text, tipus) {
     var p = document.createElement("p");
     p.className = "xat-bombolla xat-" + tipus;
