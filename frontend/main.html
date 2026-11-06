@@ -1,99 +1,129 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
     <!-- Logo principal de la finestra -->
-    <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/css/main.css" />
     <title>Canviem la mirada</title>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <img src="  assets/img/logo.svg" width="40" height="40">
-        <span>Canviem la mirada</span> 
-        <select id="desp-header-sobrenos">Sobre Nosaltres
-            <option value="" selected disabled hidden>Sobre Nosaltres</option>
-            <option id="que es" class="section-1">Què és?</value>
-            <option id="Com demanar ajuda?" class="section-2">Com demanar ajuda</value>
-            <option id="Recursos" class="section-3">Recursos</value>
-            <option id="Navega amb seguretat" class="section-4">Navegar amb seguretat</value>
-        </select>
-        <button id="btn-header-joc" class="btn btn-primary" type="button" data-href="joc.html">Mite o realitat?</button>
-        <select id="desp-header-language">Idioma
-            <option id="español">español</option>
-        </select>
-        <button id="quick-exit">Esc</button>
+      <img src="assets/img/logo.svg" width="40" height="40" alt="Logo" />
+      <span>Canviem la mirada</span>
+
+      <select id="desp-header-sobrenos">
+        <option value="" selected disabled hidden>Sobre Nosaltres</option>
+        <option id="que-es" class="section-1">Què és?</option>
+        <option id="com-demanar-ajuda" class="section-2">
+          Com demanar ajuda
+        </option>
+        <option id="recursos" class="section-3">Recursos</option>
+        <option id="navega-amb-seguretat" class="section-4">
+          Navegar amb seguretat
+        </option>
+      </select>
+
+      <button
+        id="btn-header-joc"
+        class="btn btn-primary"
+        type="button"
+        data-href="joc.html"
+      >
+        Mite o realitat?
+      </button>
+
+      <select id="desp-header-language">
+        <option value="" selected disabled hidden>Idioma</option>
+        <option id="espanyol">Español</option>
+      </select>
+
+      <button id="quick-exit">Esc</button>
     </header>
+
     <main>
-        <section class="section-1">
-            <h1>No estàs sola. No estàs sol.</h1>
-            <p>Si algú t'ha obligat, o t'està pressionant, perquè et casis, tens dret a dir que no. Aquí trobaràs informació clara i maneres de demanar ajuda amb seguretat.</p>
-            <div class="btns-section1">
-                <button class="btn-section1-demanar-ajuda">Vull demanar ajuda</button>
-                <button class="btn-section1-vull-entendre-que-passa">Vull entendre el que passa</button>
-            </div>
-            <p class="section-1-textextra">Si estàs en perill ara mateix, truca al <b>088</b>.</p>
-        </section>
-        <section class="section-2">
-            <h2>Què és un matrimoni forçat?</h2>
+      <section class="section-1">
+        <h1>No estàs sola. No estàs sol.</h1>
+        <p>
+          Si algú t'ha obligat, o t'està pressionant, perquè et casis, tens dret
+          a dir que no. Aquí trobaràs informació clara i maneres de demanar
+          ajuda amb seguretat.
+        </p>
+        <div class="btns-section1">
+          <button class="btn-section1-demanar-ajuda">Vull demanar ajuda</button>
+          <button class="btn-section1-vull-entendre-que-passa">
+            Vull entendre el que passa
+          </button>
+        </div>
+        <p class="section-1-textextra">
+          Si estàs en perill ara mateix, truca al <b>088</b>.
+        </p>
+      </section>
+
+      <section class="section-2">
+        <h2>Què és un matrimoni forçat?</h2>
+        <p>
+          És un matrimoni en què una de les persones, o les dues, no ha pogut
+          triar lliurement. La pressió pot venir de la família o de l'entorn, i
+          pot ser amenaça, xantatge emocional, control o violència.
+        </p>
+        <p>
+          Casar-se ha de ser una decisió pròpia. Que et pressionin o t'obliguin
+          no és tradició ni respecte: és una vulneració dels teus drets.
+        </p>
+      </section>
+
+      <section class="section-3">
+        <h2>Com demanar ajuda</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Si estàs en perill ara</h3>
             <p>
-            És un matrimoni en què una de les persones, o les dues, no ha pogut
-            triar lliurement. La pressió pot venir de la família o de l'entorn,
-            i pot ser amenaça, xantatge emocional, control o violència.
-          </p>
-          <p>
-            Casar-se ha de ser una decisió pròpia. Que et pressionin o
-            t'obliguin no és tradició ni respecte: és una vulneració dels teus
-            drets.
-          </p>
-        </section>
-        <section class="section-3">
-            <h2>Com demanar ajuda</h2>
-            <div class="cards">
-                <div class="card">
-                    <h3>Si estàs en perill ara</h3>
-                    <p>
-                        Truca al <strong>088</strong> o al <strong>112</strong>. Pots dir només la teva ubicació;
-                        no cal que expliquis res més.
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Si necessites parlar amb algú</h3>
-                    <p>
-                        Un servei d'atenció especialitzat pot escoltar-te i orientar-te
-                        sense obligar-te a res.
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Si encara no ho tens clar</h3>
-                    <p>
-                        No cal decidir-ho tot avui. Llegeix, pren el teu temps i torna
-                        quan ho necessitis.
-                    </p>
-                </div>
-            </div>
-        </section>
-        <section class="section-4">
-            <h2>Navegar amb seguretat</h2>
-            <ul>
-            <li>
-              Fes servir el botó <strong>Sortir ara</strong> o la tecla
-              <strong>Esc</strong> si algú s'acosta.
-            </li>
-            <li>Obre aquesta web en una finestra d'incògnit o privada.</li>
-            <li>Esborra l'historial del navegador quan acabis.</li>
-            <li>
-              Si el telèfon el pot revisar algú altre, valora fer servir un
-              dispositiu segur.
-            </li>
-          </ul>
-        </section>
+              Truca al <strong>088</strong> o al <strong>112</strong>. Pots dir
+              només la teva ubicació; no cal que expliquis res més.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Si necessites parlar amb algú</h3>
+            <p>
+              Un servei d'atenció especialitzat pot escoltar-te i orientar-te
+              sense obligar-te a res.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Si encara no ho tens clar</h3>
+            <p>
+              No cal decidir-ho tot avui. Llegeix, pren el teu temps i torna
+              quan ho necessitis.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-4">
+        <h2>Navegar amb seguretat</h2>
+        <ul>
+          <li>
+            Fes servir el botó <strong>Sortir ara</strong> o la tecla
+            <strong>Esc</strong> si algú s'acosta.
+          </li>
+          <li>Obre aquesta web en una finestra d'incògnit o privada.</li>
+          <li>Esborra l'historial del navegador quan acabis.</li>
+          <li>
+            Si el telèfon el pot revisar algú altre, valora fer servir un
+            dispositiu segur.
+          </li>
+        </ul>
+      </section>
     </main>
+
     <footer>
-        <p>Aquesta web no fa servir rastrejadors ni xarxes socials incrustades.</p>
+      <p>
+        Aquesta web no fa servir rastrejadors ni xarxes socials incrustades.
+      </p>
     </footer>
-</body>
-<script src="./assets/js/comu.js"></script>
-<script src="./assets/js/main.js"></script>
+    <script src="./assets/js/methods.js"></script>
+    <script src="./assets/js/main.js"></script>
+  </body>
 </html>
