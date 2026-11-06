@@ -3,6 +3,24 @@
   box-sizing: border-box;
 }
 
+/* Desplaçament suau cap a les seccions. El marge de dalt (scroll-padding-top)
+   és un valor de reserva: el js el recalcula amb l'alçada real de la capçalera. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* la secció rep el focus en arribar-hi, però no cal anell visible */
+section:focus {
+  outline: none;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
