@@ -1,0 +1,282 @@
+/* jocweb.css
+   Estils de la pàgina web del joc (joc.html): base, capçalera, botons,
+   hero i peu de pàgina. Els estils del joc en si són a joc.css.
+   Ordre de càrrega: primer jocweb.css i després joc.css. */
+
+/* general */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: #fdf3e4;
+  color: #3d3a4f;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: #1f2238;
+  line-height: 1.25;
+}
+
+/* ratlla de color sota els h2 */
+h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: #f26659;
+}
+
+main {
+  padding: 0;
+}
+
+section {
+  padding: 56px 5%;
+}
+
+/* anell de focus per als botons i desplegables (teclat) */
+.btn:focus-visible,
+header select:focus-visible,
+#quick-exit:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1f2238;
+}
+
+/* capçalera */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 5%;
+  background-color: rgba(255, 248, 238, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f0d5b3;
+  box-shadow: 0 4px 16px rgba(31, 34, 56, 0.06);
+}
+
+/* ratlla de color a la vora de baix */
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: linear-gradient(90deg, #f26659, #faa43f);
+}
+
+/* logo (enllaç a l'inici). display: block evita l'espai extra sota la imatge */
+header a {
+  display: flex;
+}
+
+header img {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+/* nom de la web */
+header span {
+  margin-right: 6px;
+  padding-right: 20px;
+  border-right: 1px solid #f0d5b3;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1f2238;
+  letter-spacing: 0.2px;
+}
+
+/* desplegables */
+header select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 9px 38px 9px 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1f2238;
+  border: 1px solid #f0d5b3;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f2238' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+header select:hover {
+  border-color: #faa43f;
+  box-shadow: 0 2px 8px rgba(250, 164, 63, 0.25);
+}
+
+/* l'idioma i l'esc queden a la dreta */
+#desp-header-language {
+  margin-left: auto;
+}
+
+/* botó esc (forma de tecla) */
+#quick-exit {
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: #c0283d;
+  border: none;
+  border-bottom: 3px solid #9d1e31;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+#quick-exit:hover {
+  background: #d03049;
+}
+
+#quick-exit:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+/* botons comuns */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.1s,
+    box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* principal (taronja) */
+.btn-primary {
+  background: #faa43f;
+  color: #1f2238;
+}
+.btn-primary:hover {
+  background: #e8901f;
+}
+
+/* secundari (sobre fons fosc) */
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+.btn-outline:hover {
+  background: #fff;
+  color: #1f2238;
+}
+
+/* hero de la pàgina del joc */
+section.joc-hero {
+  min-height: 522px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 5%;
+  color: #fff;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(31, 34, 56, 0.88) 0%,
+      rgba(31, 34, 56, 0.6) 28%,
+      rgba(31, 34, 56, 0) 52%
+    ),
+    url("../img/fonsJoc.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.joc-hero h1 {
+  color: #fff;
+  font-size: 2.6rem;
+  margin: 0 0 12px;
+}
+.joc-hero p {
+  max-width: 460px;
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+}
+
+/* peu de pàgina */
+footer {
+  padding: 24px 5%;
+  background: #1f2238;
+  color: #fdf3e4;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* pantalles petites */
+@media (max-width: 800px) {
+  header {
+    gap: 10px;
+  }
+  header span {
+    border-right: none;
+    padding-right: 0;
+  }
+  #desp-header-language {
+    margin-left: 0;
+  }
+  #quick-exit {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  section.joc-hero {
+    background-image:
+      linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
+      url("../img/fonsJoc.png");
+  }
+  .joc-hero h1 {
+    font-size: 2rem;
+  }
+}
