@@ -23,15 +23,19 @@ section:focus {
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  /* Lletra del text: Inter (si no carrega, la del sistema) */
+  font-family: "Inter", system-ui, sans-serif;
   background-color: #fdf3e4;
   color: #3d3a4f;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 h1,
 h2,
 h3 {
+  /* Els títols amb lletra serif, més elegant */
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
   color: #1f2238;
   line-height: 1.25;
 }
@@ -84,10 +88,10 @@ header span {
   margin-right: 6px;
   padding-right: 20px;
   border-right: 1px solid #f0d5b3;
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
   color: #1f2238;
-  letter-spacing: 0.2px;
 }
 
 /* Desplegables en forma de píndola, amb fletxa pròpia */
@@ -295,7 +299,7 @@ section.section-1 {
 
 .section-1 h1 {
   color: #fff;
-  font-size: 2.6rem;
+  font-size: 3rem;
   margin: 0 0 12px;
 }
 .section-1 p {
@@ -538,8 +542,9 @@ section.section-11 li {
   box-shadow: 0 6px 20px rgba(31, 34, 56, 0.18);
 }
 .section-5 .callout strong {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
   line-height: 1.6;
 }
 
@@ -562,8 +567,9 @@ section.section-11 li {
 .chips li {
   flex: 1 1 220px;
   padding: 36px 28px;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
   line-height: 1.35;
   color: #1f2238;
   text-align: center;
@@ -623,8 +629,9 @@ section.section-11 li {
 
 /* Nom de la llei */
 .laws strong {
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
   line-height: 1.35;
   color: #1f2238;
 }
