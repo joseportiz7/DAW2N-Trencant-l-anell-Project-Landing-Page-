@@ -102,7 +102,6 @@ header select {
   border: 1px solid #f0d5b3;
   border-radius: 999px;
   cursor: pointer;
-  /* Això és per el trinangle del select del main */
   background: #fff
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f2238' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     no-repeat right 16px center;
@@ -373,7 +372,9 @@ section.section-1 {
 }
 
 /* Fons de les seccions (alternen crema / préssec)
-   2: Què és · 3: Vídeo · 4: Com demanar ajuda · 5: Navegar amb seguretat */
+   2: Què és · 3: Per què es produeixen · 4: Vídeo · 5: Concertat o forçat
+   6: A qui afecta · 7: Senyals de risc · 8: Conseqüències · 9: Llei
+   10: Com demanar ajuda · 11: Navegar amb seguretat */
 section.section-2 {
   background: #fdf3e4;
 }
@@ -386,12 +387,30 @@ section.section-4 {
 section.section-5 {
   background: #fbe3c6;
 }
+section.section-6 {
+  background: #fdf3e4;
+}
+section.section-7 {
+  background: #fbe3c6;
+}
+section.section-8 {
+  background: #fdf3e4;
+}
+section.section-9 {
+  background: #fbe3c6;
+}
+section.section-10 {
+  background: #fdf3e4;
+}
+section.section-11 {
+  background: #fbe3c6;
+}
 
-section.section-5 li::marker {
+section.section-11 li::marker {
   color: #f26659;
   font-weight: 700;
 }
-section.section-5 li {
+section.section-11 li {
   margin-bottom: 8px;
 }
 
@@ -425,10 +444,10 @@ section.section-5 li {
   border-left-color: #faa43f;
 }
 .card:nth-child(3) {
-  border-left-color: #f26659;
+  border-left-color: #1d634f;
 }
 
-/* Llista del section 2 */
+/* Llista del section 3 */
 .factors {
   list-style: none;
   padding: 0;
@@ -463,6 +482,135 @@ section.section-5 li {
 }
 
 
+/* Caixa destacada (nota important) */
+.callout {
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #f0d5b3;
+  border-left: 5px solid #faa43f;
+  border-radius: 10px;
+}
+
+/* Comparació concertat / forçat (section 5) */
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.comparison-card {
+  background: #fff;
+  padding: 22px;
+  border: 1px solid #f0d5b3;
+  border-top: 5px solid #f26659;
+  border-radius: 10px;
+}
+
+.comparison-card h3 {
+  margin-top: 0;
+}
+
+.comparison-card--ok {
+  border-top-color: #1d634f;
+}
+.comparison-card--no {
+  border-top-color: #f26659;
+}
+
+.comparison-tag {
+  font-weight: 700;
+}
+.comparison-card--ok .comparison-tag {
+  color: #1d634f;
+}
+.comparison-card--no .comparison-tag {
+  color: #c0283d;
+}
+
+/* Etiquetes (section 6) */
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips li {
+  padding: 8px 18px;
+  background: #fff;
+  border: 1px solid #f0d5b3;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #1f2238;
+}
+
+/* Llista de senyals de risc (section 7) */
+.signals {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.signals li {
+  position: relative;
+  padding: 14px 18px 14px 52px;
+  background: #fff;
+  border: 1px solid #f0d5b3;
+  border-radius: 10px;
+}
+
+.signals li::before {
+  content: "!";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #faa43f;
+  color: #1f2238;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+/* Llista de lleis (section 9) */
+.laws {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.laws li {
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #f0d5b3;
+  border-left: 5px solid #1d634f;
+  border-radius: 10px;
+}
+
+.laws strong {
+  display: block;
+  width: fit-content;
+  margin-bottom: 8px;
+  padding: 2px 12px;
+  background: #1f2238;
+  color: #fdf3e4;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
 /* Peu de pàgina */
 footer {
   padding: 24px 5%;
@@ -474,7 +622,8 @@ footer {
 
 /* Pantalles petites */
 @media (max-width: 800px) {
-  .cards {
+  .cards,
+  .comparison {
     grid-template-columns: 1fr;
   }
 
