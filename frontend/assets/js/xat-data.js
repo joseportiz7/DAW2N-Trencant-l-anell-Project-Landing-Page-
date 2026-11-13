@@ -38,6 +38,7 @@ var XAT_ESCENES_HANNA = [
           "Explico els meus dubtes a una amiga. Em sento una mica més tranquil·la, però encara no sé què passarà.",
       },
     ],
+    nota: "Resposta més adequada: C. Parlar-ne amb algú de confiança m'ajuda a no quedar-me sola amb els dubtes i a posar paraules al que sento. Esperar sense fer res no resol la inquietud.",
   },
   {
     titol: "Els plans d'estiu",
@@ -64,7 +65,7 @@ var XAT_ESCENES_HANNA = [
           "Passa el temps i a casa continuen parlant del viatge sense concretar quan tornarem. Cada vegada tinc més preguntes.",
       },
     ],
-    nota: "No hi ha una única manera de reaccionar, però és important no quedar-te sola amb les preocupacions.",
+    nota: "Resposta més adequada: B. Compartir el que sento amb una amiga m'ajuda a posar paraules als dubtes i a no ignorar-los. No hi ha una única manera de reaccionar, però és important no quedar-te sola amb les preocupacions.",
   },
   {
     titol: "M'han presentat algú",
@@ -91,7 +92,7 @@ var XAT_ESCENES_HANNA = [
           "La meva família em diu que creu que és el millor per a mi, però no em deixa clar si acceptaria que jo digués que no.",
       },
     ],
-    nota: "Recorda: conèixer algú no t'obliga a tenir-hi una relació ni a casar-t'hi.",
+    nota: "Resposta més adequada: B. Parlar-ne amb algú de confiança em fa adonar-me que els meus sentiments també han de comptar. Recorda: conèixer algú no t'obliga a tenir-hi una relació ni a casar-t'hi.",
   },
   {
     titol: "No vull casar-me",
@@ -118,6 +119,7 @@ var XAT_ESCENES_HANNA = [
           "Decideixo esperar una mica, però continuo angoixada perquè els preparatius segueixen endavant. Entenc que necessito informació i suport per saber quines opcions tinc.",
       },
     ],
+    nota: "Resposta més adequada: B. Demanar ajuda a algú de confiança em permet buscar orientació especialitzada de manera segura, sense enfrontar-me sola a una família que ja ho té tot decidit.",
   },
   {
     titol: "Necessito ajuda",
@@ -130,19 +132,19 @@ var XAT_ESCENES_HANNA = [
         lletra: "A",
         text: "Oficina Jove.",
         resultat:
-          "L'Oficina Jove, Serveis Socials i Càritas poden oferir suport en diferents situacions. Tot i això, la Fundació Valentes i Acompanyades està especialitzada en matrimonis forçats i és l'opció més adequada per al meu cas.",
+          "L'Oficina Jove pot oferir suport en diferents situacions. Tot i això, la Fundació Valentes i Acompanyades està especialitzada en matrimonis forçats i és l'opció més adequada per al meu cas.",
       },
       {
         lletra: "B",
         text: "Serveis Socials.",
         resultat:
-          "L'Oficina Jove, Serveis Socials i Càritas poden oferir suport en diferents situacions. Tot i això, la Fundació Valentes i Acompanyades està especialitzada en matrimonis forçats i és l'opció més adequada per al meu cas.",
+          "Serveis Socials poden oferir suport en diferents situacions. Tot i això, la Fundació Valentes i Acompanyades està especialitzada en matrimonis forçats i és l'opció més adequada per al meu cas.",
       },
       {
         lletra: "C",
         text: "Càritas.",
         resultat:
-          "L'Oficina Jove, Serveis Socials i Càritas poden oferir suport en diferents situacions. Tot i això, la Fundació Valentes i Acompanyades està especialitzada en matrimonis forçats i és l'opció més adequada per al meu cas.",
+          "Càritas pot oferir suport en diferents situacions. Tot i això, la Fundació Valentes i Acompanyades està especialitzada en matrimonis forçats i és l'opció més adequada per al meu cas.",
       },
       {
         lletra: "D",
@@ -151,7 +153,7 @@ var XAT_ESCENES_HANNA = [
       },
     ],
     explicacio:
-      "La Fundació Valentes i Acompanyades, situada a Salt, està especialitzada en la prevenció i l'acompanyament davant dels matrimonis forçats. Pot orientar-me perquè pugui buscar ajuda de manera segura.",
+      "Resposta més adequada: D. La Fundació Valentes i Acompanyades, situada a Salt, està especialitzada en la prevenció i l'acompanyament davant dels matrimonis forçats. Pot orientar-me perquè pugui buscar ajuda de manera segura.",
     aprenentatge:
       "He après que no he de passar per això sola i que tinc dret a decidir sobre el meu futur.",
     fi: "Fi del joc: demanar ajuda pot ser el primer pas per recuperar la confiança i decidir sobre el teu propi futur.",
@@ -284,7 +286,7 @@ var XAT_ESCENES_ZURI = [
       },
     ],
     explicacio:
-      "Hi ha més d'una via adequada: un servei especialitzat, una professional de confiança del centre educatiu o la Fundació Valentes i Acompanyades. El més important és que la Zuri no es quedi sola i que demani ajuda de manera segura.",
+      "Respostes més adequades: B, D i E. Hi ha més d'una via adequada: un servei especialitzat, una professional de confiança del centre educatiu o la Fundació Valentes i Acompanyades. El més important és que la Zuri no es quedi sola i que demani ajuda de manera segura.",
     aprenentatge:
       "He après que, quan algú de confiança m'explica una situació així, he d'escoltar sense jutjar i ajudar a trobar suport especialitzat.",
     fi: "Fi del joc: acompanyar sense pressionar pot ser el primer pas perquè algú recuperi el control sobre el seu futur.",

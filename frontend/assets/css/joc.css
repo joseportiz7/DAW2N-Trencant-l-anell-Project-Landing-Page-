@@ -14,7 +14,7 @@ section.joc-xat {
   max-width: 640px;
   margin: 0 auto;
   padding: 28px;
-  background: #fff7eb;
+  background: #fff;
   border: 1px solid #f0d5b3;
   border-radius: 20px;
 }
@@ -234,7 +234,7 @@ section.joc-xat {
   font-size: 1rem;
   text-align: left;
   color: #2d2f45;
-  background: #fff;
+  background: #fff7eb;
   border: 2px solid #f0d5b3;
   border-radius: 16px;
   cursor: pointer;
