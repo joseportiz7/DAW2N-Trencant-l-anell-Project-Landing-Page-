@@ -5,7 +5,6 @@
 
 /* secció i targeta del joc
    (el fons és el mateix color alternat que fa servir main.css) */
-   
 section.joc-xat {
   background: #fdf3e3;
   padding: 56px max(5%, calc((100% - 1100px) / 2)) 72px;
@@ -25,7 +24,7 @@ section.joc-xat {
   margin: 0 0 20px;
   padding-bottom: 12px;
   border-bottom: 2px solid #f26659;
-  font-size: 1.7rem;
+  font-size: 1.9rem;
 }
 
 /* progrés ("escena 1 de 5" + barra) */
@@ -33,7 +32,7 @@ section.joc-xat {
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #1f2238;
 }
@@ -59,7 +58,7 @@ section.joc-xat {
 .joc-resposta {
   padding: 14px 20px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: #1f2238;
   background: transparent;
@@ -129,13 +128,13 @@ section.joc-xat {
   border-radius: 16px;
 }
 
-/* títol de l'escena, amb la lletra serif dels títols */
+/* títol de l'escena, amb la mateixa lletra que els títols */
 .xat-titol {
   align-self: center;
   max-width: 100%;
   padding: 0;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.3rem;
+  font-family: "Afacad", system-ui, sans-serif;
+  font-size: 1.45rem;
   font-weight: 700;
   color: #1f2238;
 }
@@ -144,7 +143,7 @@ section.joc-xat {
   align-self: center;
   max-width: 100%;
   padding: 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-style: italic;
   text-align: center;
 }
