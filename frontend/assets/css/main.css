@@ -295,8 +295,7 @@ section.section-1 {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 60px;
-  /* a la dreta no hi ha marge: la imatge arriba fins a la vora de la pantalla */
-  padding: 50px 0 40px max(5%, calc((100% - 1100px) / 2));
+  padding: 50px max(5%, calc((100% - 1100px) / 2)) 40px;
 }
 
 .section-1 h1 {

@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Tipus de lletra (Google Fonts) -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/main.css" />
@@ -45,12 +45,12 @@
         type="button"
         data-href="joc.html"
       >
-        Com sera el meu futur?
+        Mite o realitat?
       </button>
 
       <select id="desp-header-language">
         <option value="" selected disabled hidden>Idioma</option>
-        <option id="catala">Català</option>
+        <option id="espanyol">Español</option>
       </select>
 
       <button id="quick-exit">Esc</button>
@@ -58,54 +58,71 @@
 
     <main>
       <section class="section-1">
-        <h1>No estàs sola. No estàs sol.</h1>
-        <p>
-          Si algú t'ha obligat, o t'està pressionant, perquè et casis, tens dret
-          a dir que no. Aquí trobaràs informació clara i maneres de demanar
-          ajuda amb seguretat.
-        </p>
-        <div class="btns-section1">
-          <button
-            class="btn-section1-demanar-ajuda"
-            data-scroll="com-demanar-ajuda"
-          >
-            Vull demanar ajuda
-          </button>
-          <button
-            class="btn-section1-vull-entendre-que-passa"
-            data-scroll="que-es"
-          >
-            Vull entendre el que passa
-          </button>
+        <div class="hero-text">
+          <p class="eyebrow">Informació, suport i llibertat</p>
+          <h1>No estàs sola. No estàs sol.</h1>
+          <p class="section-1-descripcio">
+            Si algú t'ha obligat, o t'està pressionant, perquè et casis, tens
+            dret a dir que no. Aquí trobaràs informació clara i maneres de
+            demanar ajuda amb seguretat.
+          </p>
+          <div class="btns-section1">
+            <button
+              class="btn-section1-demanar-ajuda"
+              data-scroll="com-demanar-ajuda"
+            >
+              Vull demanar ajuda
+            </button>
+            <button
+              class="btn-section1-vull-entendre-que-passa"
+              data-scroll="que-es"
+            >
+              Vull entendre el que passa
+            </button>
+          </div>
+          <p class="section-1-textextra">
+            Si estàs en perill ara mateix, truca al <b>088</b>.
+          </p>
         </div>
-        <p class="section-1-textextra">
-          Si estàs en perill ara mateix, truca al <b>088</b>.
-        </p>
+        <img
+          class="hero-img"
+          src="assets/img/primerFons.png"
+          alt="Il·lustració de tres dones de cares i orígens diferents"
+        />
       </section>
 
       <section class="section-2" id="que-es">
-        <h2>Què és un matrimoni forçat?</h2>
-        <p>
-          Un matrimoni forçat és la unió de dues persones en què, com a mínim,
-          una d'elles no ha donat el seu consentiment lliure per casar-se. Això
-          vol dir que es casa perquè se sent obligada o pressionada per altres
-          persones, sovint per la família o pel seu entorn.
-        </p>
-        <p>
-          Aquesta pressió no sempre es manifesta mitjançant la força física.
-          També pot ser psicològica o emocional, a través d'amenaces, xantatges,
-          manipulacions o sentiments de culpa.
-        </p>
-        <p>
-          <b>
-            El més important és entendre que tothom té dret a decidir amb qui es
-            vol casar i quan ho vol fer. Ningú pot obligar una altra persona a
-            contraure matrimoni.
-          </b>
-        </p>
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">01 / Entendre</p>
+            <h2>Què és un matrimoni forçat?</h2>
+          </div>
+          <div class="col-text">
+            <p>
+              Un matrimoni forçat és la unió de dues persones en què, com a
+              mínim, una d'elles no ha donat el seu consentiment lliure per
+              casar-se. Això vol dir que es casa perquè se sent obligada o
+              pressionada per altres persones, sovint per la família o pel seu
+              entorn.
+            </p>
+            <p>
+              Aquesta pressió no sempre es manifesta mitjançant la força física.
+              També pot ser psicològica o emocional, a través d'amenaces,
+              xantatges, manipulacions o sentiments de culpa.
+            </p>
+            <p class="destacat">
+              <b>
+                El més important és entendre que tothom té dret a decidir amb
+                qui es vol casar i quan ho vol fer. Ningú pot obligar una altra
+                persona a contraure matrimoni.
+              </b>
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="section-3" id="per-que-es-produeixen">
+        <p class="eyebrow">Les causes</p>
         <h2>Per què es produeixen els matrimonis forçats?</h2>
         <p>
           Els motius poden ser diferents segons cada situació i cada família.
@@ -148,15 +165,21 @@
       </section>
 
       <section class="section-4" id="video">
-        <h2>Video Informatiu</h2>
-        <p>
-          És un matrimoni en què una de les persones, o les dues, no ha pogut
-          triar lliurement. La pressió pot venir de la família o de l'entorn, i
-          pot ser amenaça, xantatge emocional, control o violència.
-        </p>
+        <div class="video-columnes">
+          <div class="video-titol">
+            <p class="eyebrow">Per saber-ne més</p>
+            <h2>Video Informatiu</h2>
+          </div>
+          <p>
+            És un matrimoni en què una de les persones, o les dues, no ha pogut
+            triar lliurement. La pressió pot venir de la família o de l'entorn,
+            i pot ser amenaça, xantatge emocional, control o violència.
+          </p>
+        </div>
       </section>
 
       <section class="section-5" id="diferencia">
+        <p class="eyebrow">02 / Poder decidir</p>
         <h2>Diferència entre matrimoni concertat i matrimoni forçat</h2>
         <p>
           És important saber diferenciar aquests dos conceptes, ja que no són el
@@ -190,125 +213,149 @@
       </section>
 
       <section class="section-6" id="a-qui-afecta">
-        <h2>A qui afecta?</h2>
-        <p>
-          Els matrimonis forçats afecten principalment dones i noies, però també
-          poden patir-los:
-        </p>
-        <ul class="chips">
-          <li>Homes i nois</li>
-          <li>Persones amb discapacitat</li>
-          <li>Persones del col·lectiu LGTBIQ+</li>
-        </ul>
-        <p class="callout">
-          Poden donar-se a qualsevol edat i origen, tot i que cal prestar
-          especial atenció a les nenes i adolescents, que poden ser més
-          vulnerables davant les pressions familiars.
-        </p>
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">Una realitat diversa</p>
+            <h2>A qui afecta?</h2>
+            <p>
+              Els matrimonis forçats afecten principalment dones i noies, però
+              també poden patir-los:
+            </p>
+          </div>
+          <div class="col-text">
+            <ul class="chips">
+              <li>Homes i nois</li>
+              <li>Persones amb discapacitat</li>
+              <li>Persones del col·lectiu LGTBIQ+</li>
+            </ul>
+            <p class="callout">
+              Poden donar-se a qualsevol edat i origen, tot i que cal prestar
+              especial atenció a les nenes i adolescents, que poden ser més
+              vulnerables davant les pressions familiars.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="section-7" id="situacio-de-risc">
-        <h2>Com podem identificar una situació de risc?</h2>
-        <p>
-          No sempre és fàcil detectar un possible matrimoni forçat, perquè
-          moltes vegades la pressió es produeix dins de l'àmbit familiar i no és
-          visible per a les persones de fora.
-        </p>
-        <p>Alguns senyals que ens poden fer sospitar són:</p>
-        <ul class="signals">
-          <li>
-            La persona explica que la seva família ha decidit amb qui s'ha de
-            casar.
-          </li>
-          <li>Mostra preocupació o por quan es parla del seu futur matrimoni.</li>
-          <li>Sent que no pot expressar que no vol casar-se.</li>
-          <li>Rep pressions, amenaces o xantatges per acceptar el matrimoni.</li>
-          <li>Té por de les conseqüències que podria tenir rebutjar-lo.</li>
-          <li>
-            La família organitza un casament sense tenir en compte la seva
-            voluntat.
-          </li>
-          <li>
-            Es produeixen canvis importants en la seva vida relacionats amb un
-            possible matrimoni que no desitja.
-          </li>
-        </ul>
-        <p class="callout">
-          <strong>Important:</strong> aquests senyals no confirmen per si sols
-          que existeixi un matrimoni forçat, però poden indicar que una persona
-          necessita suport i que cal escoltar-la sense jutjar-la.
-        </p>
-      </section>
-
-      <section class="section-8" id="consequencies">
-        <div class="caixa-blava">
-          <h2>Quines conseqüències pot tenir?</h2>
-          <p>
-            Un matrimoni forçat pot afectar diferents àmbits de la vida d'una
-            persona i tenir conseqüències que es mantenen al llarg del temps.
-          </p>
-          <ul class="consequencies">
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">03 / Reconèixer els senyals</p>
+            <h2>Com podem identificar una situació de risc?</h2>
+            <p>
+              No sempre és fàcil detectar un possible matrimoni forçat, perquè
+              moltes vegades la pressió es produeix dins de l'àmbit familiar i
+              no és visible per a les persones de fora.
+            </p>
+            <p>Alguns senyals que ens poden fer sospitar són:</p>
+            <p class="callout">
+              <strong>Important:</strong> aquests senyals no confirmen per si
+              sols que existeixi un matrimoni forçat, però poden indicar que una
+              persona necessita suport i que cal escoltar-la sense jutjar-la.
+            </p>
+          </div>
+          <ul class="signals">
             <li>
-              <strong>Emocionals i psicològiques</strong>
-              Pot provocar por, angoixa, inseguretat, tristesa i pèrdua
-              d'autoestima.
+              La persona explica que la seva família ha decidit amb qui s'ha de
+              casar.
             </li>
             <li>
-              <strong>Socials i familiars</strong>
-              Pot generar aïllament, pèrdua de relacions personals i dificultats
-              per mantenir el contacte amb persones de confiança.
+              Mostra preocupació o por quan es parla del seu futur matrimoni.
+            </li>
+            <li>Sent que no pot expressar que no vol casar-se.</li>
+            <li>
+              Rep pressions, amenaces o xantatges per acceptar el matrimoni.
+            </li>
+            <li>Té por de les conseqüències que podria tenir rebutjar-lo.</li>
+            <li>
+              La família organitza un casament sense tenir en compte la seva
+              voluntat.
             </li>
             <li>
-              <strong>Educatives</strong>
-              Pot dificultar o interrompre els estudis i limitar les oportunitats
-              de formació.
-            </li>
-            <li>
-              <strong>Econòmiques i laborals</strong>
-              Pot reduir la independència econòmica i les possibilitats d'accedir
-              al món laboral.
-            </li>
-            <li>
-              <strong>Personals</strong>
-              Pot impedir que la persona prengui decisions sobre el seu propi
-              futur, les seves relacions i el seu projecte de vida.
+              Es produeixen canvis importants en la seva vida relacionats amb un
+              possible matrimoni que no desitja.
             </li>
           </ul>
         </div>
       </section>
 
-      <section class="section-9" id="llei">
-        <h2>Què diu la llei?</h2>
+      <section class="section-8" id="consequencies">
+        <p class="eyebrow">L'impacte en la vida</p>
+        <h2>Quines conseqüències pot tenir?</h2>
         <p>
-          El matrimoni forçat és reconegut a Catalunya com una forma de violència
-          masclista i una vulneració dels drets humans.
+          Un matrimoni forçat pot afectar diferents àmbits de la vida d'una
+          persona i tenir conseqüències que es mantenen al llarg del temps.
         </p>
-        <p>
-          La legislació estableix que el matrimoni ha de comptar amb el
-          consentiment lliure i ple de les dues persones. Per tant, ningú pot ser
-          obligat a casar-se contra la seva voluntat.
-        </p>
-        <p>A Catalunya, cal destacar:</p>
-        <ul class="laws">
+        <ul class="consequencies">
           <li>
-            <strong>Llei 5/2008</strong>
-            Reconeix el matrimoni forçat com una manifestació de violència
-            masclista.
+            <strong>Emocionals i psicològiques</strong>
+            Pot provocar por, angoixa, inseguretat, tristesa i pèrdua
+            d'autoestima.
           </li>
           <li>
-            <strong>Llei 17/2020</strong>
-            Modifica la Llei 5/2008 i incorpora el matrimoni forçat dins les
-            formes de violència masclista en l'àmbit familiar.
+            <strong>Socials i familiars</strong>
+            Pot generar aïllament, pèrdua de relacions personals i dificultats
+            per mantenir el contacte amb persones de confiança.
           </li>
           <li>
-            <strong>Model d'abordatge dels matrimonis forçats (2023)</strong>
-            Estableix les bases per prevenir aquestes situacions, detectar-les i
-            garantir l'acompanyament i la recuperació de les persones afectades.
+            <strong>Educatives</strong>
+            Pot dificultar o interrompre els estudis i limitar les oportunitats
+            de formació.
+          </li>
+          <li>
+            <strong>Econòmiques i laborals</strong>
+            Pot reduir la independència econòmica i les possibilitats d'accedir
+            al món laboral.
+          </li>
+          <li>
+            <strong>Personals</strong>
+            Pot impedir que la persona prengui decisions sobre el seu propi
+            futur, les seves relacions i el seu projecte de vida.
           </li>
         </ul>
       </section>
 
+      <section class="section-9" id="llei">
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">04 / Els teus drets</p>
+            <h2>Què diu la llei?</h2>
+            <p>
+              El matrimoni forçat és reconegut a Catalunya com una forma de
+              violència masclista i una vulneració dels drets humans.
+            </p>
+            <p>
+              La legislació estableix que el matrimoni ha de comptar amb el
+              consentiment lliure i ple de les dues persones. Per tant, ningú
+              pot ser obligat a casar-se contra la seva voluntat.
+            </p>
+          </div>
+          <div class="col-text">
+            <p>A Catalunya, cal destacar:</p>
+            <ul class="laws">
+              <li>
+                <strong>Llei 5/2008</strong>
+                Reconeix el matrimoni forçat com una manifestació de violència
+                masclista.
+              </li>
+              <li>
+                <strong>Llei 17/2020</strong>
+                Modifica la Llei 5/2008 i incorpora el matrimoni forçat dins les
+                formes de violència masclista en l'àmbit familiar.
+              </li>
+              <li>
+                <strong>Model d'abordatge dels matrimonis forçats (2023)</strong>
+                Estableix les bases per prevenir aquestes situacions,
+                detectar-les i garantir l'acompanyament i la recuperació de les
+                persones afectades.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section class="section-10" id="com-demanar-ajuda">
+        <p class="eyebrow">05 / Fem el primer pas</p>
         <h2>Com demanar ajuda</h2>
         <div class="cards">
           <div class="card">
@@ -336,19 +383,24 @@
       </section>
 
       <section class="section-11" id="navega-amb-seguretat">
-        <h2>Navegar amb seguretat</h2>
-        <ul>
-          <li>
-            Fes servir el botó <strong>Sortir ara</strong> o la tecla
-            <strong>Esc</strong> si algú s'acosta.
-          </li>
-          <li>Obre aquesta web en una finestra d'incògnit o privada.</li>
-          <li>Esborra l'historial del navegador quan acabis.</li>
-          <li>
-            Si el telèfon el pot revisar algú altre, valora fer servir un
-            dispositiu segur.
-          </li>
-        </ul>
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">Cuida la teva privacitat</p>
+            <h2>Navegar amb seguretat</h2>
+          </div>
+          <ul>
+            <li>
+              Fes servir el botó <strong>Sortir ara</strong> o la tecla
+              <strong>Esc</strong> si algú s'acosta.
+            </li>
+            <li>Obre aquesta web en una finestra d'incògnit o privada.</li>
+            <li>Esborra l'historial del navegador quan acabis.</li>
+            <li>
+              Si el telèfon el pot revisar algú altre, valora fer servir un
+              dispositiu segur.
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
 
