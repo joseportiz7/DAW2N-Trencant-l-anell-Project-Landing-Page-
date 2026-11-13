@@ -7,18 +7,29 @@
   "use strict";
 
   // Variables del context
-  var escenes = XAT_ESCENES;
+  var escenes = []; // les escenes del personatge triat (es omplen en començar)
   var fil = document.getElementById("xat-fil");
   var opcions = document.getElementById("xat-opcions");
   var progresText = document.getElementById("xat-progres-text");
   var barra = document.getElementById("xat-barra");
   var index = 0;
 
+  // Variables de la pantalla d'inici
+  var inici = document.getElementById("joc-inici");
+  var partida = document.getElementById("joc-partida");
+  var intro = document.getElementById("joc-intro");
+  var avis = document.getElementById("joc-avis");
+  var llistaPersonatges = document.getElementById("joc-personatges");
+  var botoComencar = document.getElementById("joc-comencar");
+  var personatge = null; // el personatge triat (null = encara no n'hi ha cap)
+
   // Funcionament del joc en general
   function afegir(text, tipus) {
     var p = document.createElement("p");
     p.className = "xat-bombolla xat-" + tipus;
     p.textContent = text; // textContent: mai innerHTML amb textos
+    // A les nostres respostes hi posem el nom que toca (nomJo, a xat-data.js)
+    if (tipus === "jo") p.setAttribute("data-nom", personatge.nomJo);
     fil.appendChild(p);
     fil.scrollTop = fil.scrollHeight;
   }
@@ -38,7 +49,8 @@
     fil.textContent = "";
     opcions.textContent = "";
 
-    progresText.textContent = "Escena " + (i + 1) + " de " + escenes.length;
+    progresText.textContent =
+      personatge.nom + " · Escena " + (i + 1) + " de " + escenes.length;
     barra.style.width = ((i + 1) / escenes.length) * 100 + "%";
 
     afegir(e.titol, "titol");
@@ -62,9 +74,10 @@
     afegir(o.lletra + ". " + o.text, "jo");
     afegir(o.resultat, "resultat");
 
-    // Escena final: només avança amb la resposta correcta
+    // Escena final: només avança amb una resposta correcta
+    // (e.correcta pot tenir més d'una lletra, per exemple "BDE")
     if (e.correcta) {
-      if (o.lletra === e.correcta) {
+      if (e.correcta.indexOf(o.lletra) !== -1) {
         boto.classList.add("correcte");
         acabar(e);
       } else {
@@ -97,12 +110,88 @@
 
     opcions.textContent = "";
     var reinicia = crearBoto("Tornar a jugar", "btn btn-primary", function () {
-      mostrarEscena(0);
+      mostrarInici(); // tornem a la pantalla d'inici per triar personatge
     });
     opcions.appendChild(reinicia);
     reinicia.focus();
   }
 
+  // Pantalla d'inici
+  // Crea un <span> amb un text i una classe (per no repetir codi)
+  function crearSpan(text, classe) {
+    var s = document.createElement("span");
+    s.className = classe;
+    s.textContent = text;
+    return s;
+  }
+
+  // Treu la marca de "seleccionat" a totes les cartes de personatge
+  function desseleccionarCartes() {
+    for (var i = 0; i < llistaPersonatges.children.length; i++) {
+      llistaPersonatges.children[i].classList.remove("seleccionat");
+      llistaPersonatges.children[i].setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function triarPersonatge(pers, carta) {
+    desseleccionarCartes();
+    carta.classList.add("seleccionat");
+    carta.setAttribute("aria-pressed", "true");
+    personatge = pers;
+    botoComencar.disabled = false;
+  }
+
+  function construirInici() {
+    // Paràgrafs de la introducció (vénen de xat-data.js)
+    XAT_INTRO.paragrafs.forEach(function (text) {
+      var p = document.createElement("p");
+      p.textContent = text;
+      intro.appendChild(p);
+    });
+    avis.textContent = XAT_INTRO.avis;
+
+    // Una carta (botó) per cada personatge
+    XAT_PERSONATGES.forEach(function (pers) {
+      var carta = document.createElement("button");
+      carta.type = "button";
+      carta.className = "joc-personatge";
+      carta.setAttribute("aria-pressed", "false");
+
+      var avatar = crearSpan(pers.nom.charAt(0), "joc-avatar");
+      avatar.style.background = pers.color;
+      avatar.setAttribute("aria-hidden", "true");
+
+      var text = document.createElement("span");
+      text.className = "joc-personatge-text";
+      text.appendChild(crearSpan(pers.nom, "joc-personatge-nom"));
+      text.appendChild(crearSpan(pers.resum, "joc-personatge-resum"));
+
+      carta.appendChild(avatar);
+      carta.appendChild(text);
+      carta.addEventListener("click", function () {
+        triarPersonatge(pers, carta);
+      });
+      llistaPersonatges.appendChild(carta);
+    });
+
+    // En clicar "Comença", agafem les escenes del personatge i arrenquem
+    botoComencar.addEventListener("click", function () {
+      if (personatge === null) return;
+      escenes = personatge.escenes;
+      inici.hidden = true;
+      partida.hidden = false;
+      mostrarEscena(0);
+    });
+  }
+
+  function mostrarInici() {
+    personatge = null;
+    desseleccionarCartes();
+    botoComencar.disabled = true;
+    partida.hidden = true;
+    inici.hidden = false;
+  }
+
   initSortidaRapida();
-  mostrarEscena(0);
+  construirInici();
 })();

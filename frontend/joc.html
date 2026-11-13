@@ -35,9 +35,9 @@
       <section class="joc-hero">
         <h1>Com serà el meu futur?</h1>
         <p>
-          Una història interactiva amb 5 escenes. Pren decisions i descobreix
-          com demanar ajuda. Sense temps ni pressa, i sense desar res: ni les
-          respostes ni el progrés.
+          Una història interactiva. Pren decisions i descobreix com demanar
+          ajuda. Sense temps ni pressa, i sense desar res: ni les respostes ni
+          el progrés.
         </p>
         <a class="btn btn-outline" href="main.html">Tornar a l'inici</a>
       </section>
@@ -46,21 +46,42 @@
       <section class="joc-xat" id="xat">
         <div class="joc-targeta">
           <h2>El xat que no hauries d'ignorar</h2>
-          <p>
-            En aquest joc, tu ets la Laia. Viuràs la història en primera persona
-            i hauràs de prendre decisions. Cada resposta et farà avançar fins a
-            descobrir com pots demanar ajuda.
-          </p>
 
-          <div class="joc-progres">
-            <span id="xat-progres-text"></span>
-            <div class="joc-barra">
-              <div class="joc-barra-omple" id="xat-barra"></div>
-            </div>
+          <!-- Pantalla d'inici: context + selecció de personatge (es genera des de xat.js) -->
+          <div id="joc-inici">
+            <div id="joc-intro"></div>
+            <fieldset class="joc-fieldset">
+              <legend>Tria el teu personatge</legend>
+              <div class="joc-personatges" id="joc-personatges"></div>
+            </fieldset>
+            <p class="joc-avis" id="joc-avis"></p>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="joc-comencar"
+              disabled
+            >
+              Comença la història
+            </button>
           </div>
 
-          <div class="xat-fil" id="xat-fil" role="log" aria-live="polite"></div>
-          <div class="xat-opcions" id="xat-opcions"></div>
+          <!-- Partida: s'amaga fins que es tria un personatge -->
+          <div id="joc-partida" hidden>
+            <div class="joc-progres">
+              <span id="xat-progres-text"></span>
+              <div class="joc-barra">
+                <div class="joc-barra-omple" id="xat-barra"></div>
+              </div>
+            </div>
+
+            <div
+              class="xat-fil"
+              id="xat-fil"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="xat-opcions" id="xat-opcions"></div>
+          </div>
         </div>
       </section>
     </main>

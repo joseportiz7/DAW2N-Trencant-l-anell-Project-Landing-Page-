@@ -201,6 +201,116 @@ section.joc-xat {
   color: #1f2238;
 }
 
+/* pantalla d'inici: context i selecció de personatge */
+#joc-intro p {
+  margin: 0 0 14px;
+}
+
+.joc-fieldset {
+  margin: 22px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.joc-fieldset legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-weight: 700;
+  color: #1f2238;
+}
+
+.joc-personatges {
+  display: grid;
+  gap: 12px;
+}
+
+/* cada personatge és un botó (carta) */
+.joc-personatge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: left;
+  color: #2d2f45;
+  background: #fff;
+  border: 2px solid #f0d5b3;
+  border-radius: 16px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+.joc-personatge:hover {
+  border-color: #faa43f;
+  transform: translateY(-1px);
+}
+
+/* anell de focus doble (teclat) */
+.joc-personatge:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1f2238;
+}
+
+/* classe que s'afegeix amb js a la carta triada */
+.joc-personatge.seleccionat {
+  background: #fdf3e3;
+  border-color: #1f2238;
+}
+
+.joc-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #1f2238;
+  border-radius: 50%;
+}
+
+.joc-personatge-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.joc-personatge-nom {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2238;
+}
+
+.joc-avis {
+  margin: 22px 0;
+  padding: 10px 14px;
+  font-size: 1rem;
+  background: #fdf3e3;
+  border-left: 4px solid #faa43f;
+  border-radius: 10px;
+}
+
+#joc-comencar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* nom del personatge damunt les seves bombolles */
+.xat-jo::before {
+  content: attr(data-nom);
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 /* pantalles petites */
 @media (max-width: 600px) {
   .joc-targeta {
