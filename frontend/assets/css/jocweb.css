@@ -199,14 +199,14 @@ header select:hover {
 
 /* hero de la pàgina del joc
    La imatge té les cares a l'esquerra i la zona taronja buida a la dreta,
-   així que el text va a la dreta (padding-left: 50%) amb lletra fosca. */
+   així que el text va a la dreta (padding-left: 56%) amb lletra fosca. */
 section.joc-hero {
   min-height: 522px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 60px 5% 60px 50%;
+  padding: 60px 5% 60px 56%;
   color: #1f2238;
   background-image: url("../img/fonsJoc.png");
   background-size: cover;

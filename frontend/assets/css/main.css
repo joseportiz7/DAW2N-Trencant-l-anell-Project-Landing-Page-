@@ -282,7 +282,7 @@ section {
 .col-text .destacat {
   margin-top: 28px;
   padding-top: 28px;
-  border-top: 1px solid #f0d5b3;
+  border-top: 1px solid #e0bf94;
   font-size: 1.35rem;
   color: #1f2238;
 }
@@ -384,39 +384,28 @@ section.section-1 {
   border-left: 4px solid #faa43f;
 }
 
-/* Fons de les seccions (alternen crema / préssec)
-   2: Què és · 3: Per què es produeixen · 4: Vídeo · 5: Concertat o forçat
+/* Fons de les seccions: es repeteixen 3 estils, en aquest ordre (1, 2, 3, 1, 2, 3...)
+   Estil 1 (crema): seccions 1 (hero, fa servir el fons del body), 4, 7 i 10
+   Estil 2 (préssec): seccions 2, 5, 8 i 11
+   Estil 3 (blau fosc): seccions 3, 6 i 9
+   1: Hero · 2: Què és · 3: Per què es produeixen · 4: Vídeo · 5: Concertat o forçat
    6: A qui afecta · 7: Senyals de risc · 8: Conseqüències · 9: Llei
    10: Com demanar ajuda · 11: Navegar amb seguretat */
-section.section-2 {
-  background: #fff7eb;
-}
-section.section-3 {
-  background: #fdf3e3;
-}
-section.section-4 {
-  background: #fce4c6;
-}
-section.section-5 {
-  background: #fff7eb;
-}
-section.section-6 {
-  background: #fdf3e3;
-}
-section.section-7 {
-  background: #fff7eb;
-}
-section.section-8 {
-  background: #1f2238;
-}
-section.section-9 {
-  background: #fff7eb;
-}
+section.section-4,
+section.section-7,
 section.section-10 {
+  background: #fff7eb;
+}
+section.section-2,
+section.section-5,
+section.section-8,
+section.section-11 {
   background: #fce4c6;
 }
-section.section-11 {
-  background: #fdf3e3;
+section.section-3,
+section.section-6,
+section.section-9 {
+  background: #1f2238;
 }
 
 section.section-11 ul {
@@ -440,6 +429,7 @@ section.section-11 li {
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  align-items: start;
   gap: 32px;
   margin-top: 40px;
 }
@@ -459,6 +449,32 @@ section.section-11 li {
   margin: 0;
 }
 
+/* Llista de serveis dins de cada targeta (amb una fletxa davant, com a la taula) */
+.contactes {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.contactes li {
+  position: relative;
+  margin-bottom: 16px;
+  padding-left: 26px;
+}
+
+.contactes li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #f26659;
+  font-weight: 700;
+}
+
+/* Els telèfons són enllaços (al mòbil es pot trucar tocant-los) */
+.contactes a {
+  color: inherit;
+}
+
 .card:first-child {
   background: #1f2238;
   border-radius: 20px;
@@ -469,6 +485,12 @@ section.section-11 li {
 }
 .card:first-child p {
   color: #fdf3e4;
+}
+.card:first-child li {
+  color: #fdf3e4;
+}
+.card:first-child li::before {
+  color: #faa43f;
 }
 
 /* Llista del section 3 */
@@ -520,17 +542,9 @@ section.section-11 li {
 }
 
 /* Conseqüències (section 8)
-   Secció fosca (el blau fosc de la paleta) amb les conseqüències en 2 columnes.
+   Les conseqüències es mostren en 2 columnes.
    No faig servir .factors perquè també la fa servir el section 3 */
 
-/* Dins la secció fosca, el títol i el text passen a color crema */
-.section-8 h2,
-.section-8 p {
-  color: #fdf3e4;
-}
-.section-8 .eyebrow {
-  color: #faa43f;
-}
 .section-8 h2 + p {
   max-width: 880px;
 }
@@ -544,11 +558,10 @@ section.section-11 li {
   gap: 0 60px;
 }
 
-/* Cada conseqüència té una ratlla taronja a sobre */
+/* Cada conseqüència té una ratlla vermella a sobre */
 .consequencies li {
   padding: 22px 0 40px;
-  color: #fdf3e4;
-  border-top: 1px solid #faa43f;
+  border-top: 1px solid #f26659;
 }
 
 .consequencies strong {
@@ -557,7 +570,7 @@ section.section-11 li {
   font-family: "Afacad", system-ui, sans-serif;
   font-size: 1.45rem;
   font-weight: 600;
-  color: #fff;
+  color: #1f2238;
 }
 
 /* Són 5 conseqüències i 6 forats: l'última ocupa dues columnes perquè no quedi un forat buit */
@@ -612,7 +625,7 @@ section.section-11 li {
 .section-5 .callout {
   margin-top: 56px;
   padding-top: 28px;
-  border-top: 1px solid #f0d5b3;
+  border-top: 1px solid #e0bf94;
 }
 .section-5 .callout strong {
   font-family: "Afacad", system-ui, sans-serif;
@@ -703,6 +716,40 @@ section.section-11 li {
   color: #1f2238;
 }
 
+/* Seccions blaves (3, 6 i 9)
+   Sobre el blau fosc, els títols i els textos passen a color crema,
+   els títols petits a blanc i les ratlles a taronja.
+   Va després de tots els estils de les seccions perquè guanyi als colors de dalt. */
+.section-3 h2,
+.section-3 p,
+.section-3 li,
+.section-6 h2,
+.section-6 p,
+.section-6 li,
+.section-9 h2,
+.section-9 p,
+.section-9 li {
+  color: #fdf3e4;
+}
+
+.section-3 .eyebrow,
+.section-6 .eyebrow,
+.section-9 .eyebrow {
+  color: #faa43f;
+}
+
+.section-3 strong,
+.section-9 strong,
+.section-6 .chips li {
+  color: #fff;
+}
+
+.section-3 .factors li,
+.section-6 .chips li,
+.section-9 .laws li {
+  border-color: #faa43f;
+}
+
 /* Peu de pàgina */
 footer {
   padding: 0 max(5%, calc((100% - 1100px) / 2)) 40px;
@@ -778,6 +825,11 @@ footer p {
   .hero-img {
     height: 240px;
     border-radius: 50px 0 50px 0;
+  }
+
+  /* Els botons del hero queden centrats (no enganxats a l'esquerra) */
+  .btns-section1 {
+    justify-content: center;
   }
 
   h2 {
