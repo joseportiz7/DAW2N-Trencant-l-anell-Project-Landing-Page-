@@ -25,8 +25,9 @@ body {
   margin: 0;
   /* Lletra del text: Inter (si no carrega, la del sistema) */
   font-family: "Inter", system-ui, sans-serif;
-  background-color: #fdf3e4;
-  color: #3d3a4f;
+  background-color: #fff7eb;
+  color: #2d2f45;
+  font-size: 0.95rem;
   line-height: 1.7;
 }
 
@@ -34,21 +35,24 @@ h1,
 h2,
 h3 {
   /* Els títols amb lletra serif, més elegant */
-  font-family: "Source Serif 4", Georgia, serif;
-  font-weight: 600;
+  font-family: "Lora", Georgia, serif;
+  font-weight: 700;
   color: #1f2238;
   line-height: 1.25;
 }
 
-/* Ratlla de color sota els títols h2 */
-h2::after {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 4px;
-  margin-top: 10px;
-  border-radius: 2px;
-  background: #f26659;
+h2 {
+  margin: 0 0 20px;
+  font-size: 2.1rem;
+}
+
+/* Text petit en majúscules que hi ha damunt dels títols */
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1f2238;
 }
 
 /* Capçalera */
@@ -61,36 +65,21 @@ header {
   align-items: center;
   gap: 14px;
   padding: 14px 5%;
-  background-color: rgba(255, 248, 238, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid #f0d5b3;
-  box-shadow: 0 4px 16px rgba(31, 34, 56, 0.06);
-}
-
-/* Ratlla fina de color a la vora de baix */
-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 3px;
-  background: linear-gradient(90deg, #f26659, #faa43f);
+  background-color: #fff7eb;
+  border-bottom: 1px solid #ff8760;
 }
 
 /* Logo + nom de la web */
 header img {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
 }
 
 header span {
   margin-right: 6px;
-  padding-right: 20px;
-  border-right: 1px solid #f0d5b3;
-  font-family: "Source Serif 4", Georgia, serif;
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
   color: #1f2238;
 }
 
@@ -98,25 +87,28 @@ header span {
 header select {
   appearance: none;
   -webkit-appearance: none;
-  padding: 9px 38px 9px 18px;
+  padding: 9px 20px 9px 4px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: #1f2238;
-  border: 1px solid #f0d5b3;
-  border-radius: 999px;
+  border: none;
+  border-radius: 6px;
   cursor: pointer;
-  background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f2238' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    no-repeat right 16px center;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  /* el desplegable s'ajusta al text triat (si no, agafa l'opció més llarga) */
+  field-sizing: content;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f2238' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 4px center;
 }
 
 header select:hover {
-  border-color: #faa43f;
-  box-shadow: 0 2px 8px rgba(250, 164, 63, 0.25);
+  color: #c0283d;
+}
+
+/* El "Sobre Nosaltres" se separa una mica del nom de la web */
+#desp-header-sobrenos {
+  margin-left: 40px;
 }
 
 /* L'idioma i el botó Esc queden a la dreta */
@@ -205,7 +197,7 @@ header select:focus-visible {
 #btn-header-joc {
   padding: 9px 22px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.2;
   color: #1f2238;
@@ -269,42 +261,62 @@ main {
   padding: 0;
 }
 
+/* Els costats són el 5%, però en pantalles molt grans el contingut
+   no passa de 1100px d'ample (el fons sí que ocupa tota la pantalla) */
 section {
-  padding: 56px 5%;
+  padding: 80px max(5%, calc((100% - 1100px) / 2));
+}
+
+/* Dues columnes: el títol a l'esquerra i el text a la dreta */
+.dues-columnes {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 70px;
+}
+
+.col-titol h2 {
+  margin-bottom: 0;
+}
+
+/* Frase important del section 2, separada amb una línia fina */
+.col-text .destacat {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #f0d5b3;
+  font-size: 1.2rem;
+  color: #1f2238;
 }
 
 /* Section 1 (HERO)
    Fem servir "section.section-1" perquè les <option> del select
    també tenen la classe section-1 i no han de rebre aquest fons. */
 section.section-1 {
-  min-height: 522px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(31, 34, 56, 0.88) 0%,
-      rgba(31, 34, 56, 0.6) 28%,
-      rgba(31, 34, 56, 0) 52%
-    ),
-    url("../img/primerFons.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: #fff;
-  padding: 60px 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  /* a la dreta no hi ha marge: la imatge arriba fins a la vora de la pantalla */
+  padding: 50px 0 40px max(5%, calc((100% - 1100px) / 2));
 }
 
 .section-1 h1 {
-  color: #fff;
-  font-size: 3rem;
-  margin: 0 0 12px;
+  margin: 0 0 24px;
+  font-size: 3.4rem;
 }
-.section-1 p {
-  max-width: 460px;
+.section-1-descripcio {
+  max-width: 420px;
+  margin: 0 0 40px;
   font-size: 1.05rem;
+}
+
+/* Imatge del hero: només arrodonida a dalt a l'esquerra i a baix a la dreta */
+.hero-img {
+  display: block;
+  width: 100%;
+  height: 345px;
+  object-fit: cover;
+  object-position: 65% center;
+  border-radius: 90px 0 90px 0;
 }
 
 .btns-section1 {
@@ -316,13 +328,13 @@ section.section-1 {
 
 /* Botons del hero (Vull demanar ajuda / Vull entendre el que passa) */
 .btns-section1 button {
-  padding: 12px 24px;
+  padding: 14px 28px;
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 600;
   line-height: 1.2;
-  border: 2px solid transparent;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   cursor: pointer;
   transition:
     background-color 0.2s,
@@ -339,19 +351,19 @@ section.section-1 {
   background: #e8901f;
 }
 
-.btn-section1-vull-entendre-que-passa {
+.btns-section1 .btn-section1-vull-entendre-que-passa {
   background: transparent;
-  color: #fff;
-  border-color: #fff;
+  color: #1f2238;
+  border-color: #1f2238;
 }
 .btn-section1-vull-entendre-que-passa:hover {
-  background: #fff;
-  color: #1f2238;
+  background: #1f2238;
+  color: #fff;
 }
 
 .btns-section1 button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.3);
+  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
 }
 .btns-section1 button:active {
   transform: translateY(0);
@@ -366,13 +378,11 @@ section.section-1 {
 
 /* Missatge d'emergència destacat */
 .section-1-textextra {
+  margin: 30px 0 0;
+  font-size: 0.85rem;
   font-weight: 600;
   padding-left: 12px;
   border-left: 4px solid #faa43f;
-}
-.section-1-textextra b {
-  color: #faa43f;
-  font-size: 1.15em;
 }
 
 /* Fons de les seccions (alternen crema / préssec)
@@ -380,65 +390,69 @@ section.section-1 {
    6: A qui afecta · 7: Senyals de risc · 8: Conseqüències · 9: Llei
    10: Com demanar ajuda · 11: Navegar amb seguretat */
 section.section-2 {
-  background: #fdf3e4;
+  background: #fff7eb;
 }
 section.section-3 {
-  background: #fbe3c6;
+  background: #fdf3e3;
 }
 section.section-4 {
-  background: #fdf3e4;
+  background: #fce4c6;
 }
 section.section-5 {
-  background: #fbe3c6;
+  background: #fff7eb;
 }
 section.section-6 {
-  background: #fdf3e4;
+  background: #fdf3e3;
 }
 section.section-7 {
-  background: #fbe3c6;
+  background: #fff7eb;
 }
 section.section-8 {
-  background: #fdf3e4;
+  background: #1f2238;
 }
 section.section-9 {
-  background: #fbe3c6;
+  background: #fff7eb;
 }
 section.section-10 {
-  background: #fdf3e4;
+  background: #fce4c6;
 }
 section.section-11 {
-  background: #fbe3c6;
+  background: #fdf3e3;
 }
 
+section.section-11 ul {
+  margin: 0;
+  padding-left: 24px;
+}
 section.section-11 li::marker {
-  color: #f26659;
-  font-weight: 700;
+  color: #1f2238;
 }
 section.section-11 li {
-  margin-bottom: 8px;
+  margin-bottom: 36px;
 }
 
 /* Targetes (section 10: Com demanar ajuda)
-   Neutres, sense colors de vora: igual que les targetes del section 5,
-   amb una línia fina sota el títol. No són clicables, per això sense hover. */
+   La primera (la urgent) és fosca; les altres no tenen caixa i porten una
+   ratlla vermella sota el títol. No són clicables, per això sense hover. */
+.section-10 h2 {
+  font-size: 2.8rem;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 32px;
+  margin-top: 40px;
 }
 
 .card {
-  padding: 28px 30px;
-  background: #fff;
-  border: 1px solid #f0d5b3;
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(31, 34, 56, 0.06);
+  padding: 28px 24px;
 }
 
 .card h3 {
-  margin: 0 0 14px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #f0d5b3;
+  margin: 0 0 24px;
+  padding-bottom: 36px;
+  border-bottom: 2px solid #f26659;
   font-size: 1.15rem;
 }
 
@@ -446,88 +460,108 @@ section.section-11 li {
   margin: 0;
 }
 
+.card:first-child {
+  background: #1f2238;
+  border-radius: 20px;
+}
+.card:first-child h3 {
+  color: #fdf3e4;
+  border-color: #faa43f;
+}
+.card:first-child p {
+  color: #fdf3e4;
+}
+
 /* Llista del section 3 */
+.section-3 h2 {
+  max-width: 640px;
+}
+
 .factors {
   list-style: none;
   padding: 0;
-  margin: 24px 0 0;
+  margin: 36px 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 48px;
 }
 
 .factors li {
-  background: #fff;
-  padding: 18px 20px;
-  border: 1px solid #f0d5b3;
-  border-left: 5px solid #f26659;
-  border-radius: 10px;
-}
-
-.factors li:nth-child(4n + 2) {
-  border-left-color: #faa43f;
-}
-.factors li:nth-child(4n + 3) {
-  border-left-color: #f26659;
-}
-.factors li:nth-child(4n + 4) {
-  border-left-color: #faa43f;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f0d5b3;
 }
 
 .factors strong {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
   color: #1f2238;
 }
 
-
-/* Conseqüències (section 8)
-   Una caixa blava (el blau fosc de la paleta, el mateix del peu de pàgina)
-   que envolta el títol, el text i les targetes, en 2 columnes.
-   No faig servir .factors perquè també la fa servir el section 3 */
-.caixa-blava {
-  padding: 48px;
-  background: #1f2238;
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(31, 34, 56, 0.2);
+/* Vídeo (section 4): títol a l'esquerra amb una ratlla vertical i text a la dreta */
+.video-columnes {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 50px;
 }
 
-/* Dins la caixa fosca, el títol i el text passen a color crema */
-.caixa-blava h2,
-.caixa-blava > p {
+.video-titol {
+  padding-right: 20px;
+  border-right: 1px solid #f26659;
+}
+
+.video-titol h2 {
+  margin-bottom: 0;
+}
+
+.video-columnes > p {
+  align-self: center;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Conseqüències (section 8)
+   Secció fosca (el blau fosc de la paleta) amb les conseqüències en 2 columnes.
+   No faig servir .factors perquè també la fa servir el section 3 */
+
+/* Dins la secció fosca, el títol i el text passen a color crema */
+.section-8 h2,
+.section-8 p {
   color: #fdf3e4;
+}
+.section-8 .eyebrow {
+  color: #faa43f;
+}
+.section-8 h2 + p {
+  max-width: 880px;
 }
 
 .consequencies {
   list-style: none;
   padding: 0;
-  margin: 28px 0 0;
+  margin: 40px 0 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 0 60px;
 }
 
+/* Cada conseqüència té una ratlla taronja a sobre */
 .consequencies li {
-  padding: 24px 26px;
-  color: #fbe3c6;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
+  padding: 22px 0 40px;
+  color: #fdf3e4;
+  border-top: 1px solid #faa43f;
 }
 
-/* Títol de cada targeta, amb una ratlla taronja a sobre */
 .consequencies strong {
   display: block;
   margin-bottom: 10px;
-  padding-top: 14px;
-  border-top: 3px solid #faa43f;
-  font-family: "Source Serif 4", Georgia, serif;
-  font-size: 1.2rem;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: #fdf3e4;
+  color: #fff;
 }
 
-/* Són 5 targetes i 6 forats: l'última ocupa dues columnes perquè no quedi un forat buit */
+/* Són 5 conseqüències i 6 forats: l'última ocupa dues columnes perquè no quedi un forat buit */
 .consequencies li:last-child {
   grid-column: span 2;
 }
@@ -535,90 +569,72 @@ section.section-11 li {
 /* Caixa destacada (nota important) */
 .callout {
   margin: 24px 0 0;
-  padding: 16px 20px;
-  background: #fff;
-  border: 1px solid #f0d5b3;
-  border-left: 5px solid #faa43f;
-  border-radius: 10px;
 }
 
 /* Comparació concertat / forçat (section 5) */
+.section-5 h2 {
+  max-width: 800px;
+}
+
 .comparison {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin: 28px 0;
+  gap: 70px;
+  margin: 40px 0;
 }
 
-/* Targetes neutres: la diferència només la marca el color de l'etiqueta */
-.comparison-card {
-  padding: 30px 32px;
-  background: #fff;
-  border: 1px solid #f0d5b3;
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(31, 34, 56, 0.06);
-}
-
+/* Sense caixes: la diferència la marca el color de la ratlla sota el títol */
 .comparison-card h3 {
-  margin: 0 0 14px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #f0d5b3;
-  font-size: 1.35rem;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid;
+  font-size: 1.6rem;
+}
+.comparison-card--ok h3 {
+  border-color: #faa43f;
+}
+.comparison-card--no h3 {
+  border-color: #f26659;
 }
 
 .comparison-card p {
   margin: 0;
 }
 
-/* Etiqueta: només text de color, sense fons */
+/* Etiqueta: només text en negreta */
 .comparison-tag {
-  margin-bottom: 8px !important; /* guanya al "margin: 0" de .comparison-card p */
+  margin-bottom: 10px !important; /* guanya al "margin: 0" de .comparison-card p */
   font-weight: 700;
-}
-.comparison-card--ok .comparison-tag {
-  color: #1d634f;
-}
-.comparison-card--no .comparison-tag {
-  color: #c0283d;
+  color: #1f2238;
 }
 
-/* Frase final del section 5: la fem fosca perquè sigui la conclusió.
+/* Frase final del section 5: la fem gran perquè sigui la conclusió.
    Només al section 5, els altres .callout es queden com estaven. */
 .section-5 .callout {
-  padding: 22px 28px;
-  background: #1f2238;
-  color: #fdf3e4;
-  border: none;
-  border-left: 5px solid #faa43f;
-  box-shadow: 0 6px 20px rgba(31, 34, 56, 0.18);
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid #f0d5b3;
 }
 .section-5 .callout strong {
-  font-family: "Source Serif 4", Georgia, serif;
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.6;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1f2238;
 }
 
 /* Col·lectius afectats (section 6)
-   Un sol panell blanc, com el dels senyals i el de les lleis, amb una columna
-   per col·lectiu separada per ratlles verticals fines */
+   Una fila per col·lectiu, centrada i separada per ratlles fines */
 .chips {
   list-style: none;
   padding: 0;
-  margin: 24px 0;
-  display: flex;
-  flex-wrap: wrap;
-  background: #fff;
-  border: 1px solid #f0d5b3;
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(31, 34, 56, 0.06);
-  overflow: hidden;
+  margin: 0 0 40px;
 }
 
 .chips li {
-  flex: 1 1 220px;
-  padding: 36px 28px;
-  font-family: "Source Serif 4", Georgia, serif;
+  padding: 18px 0;
+  border-bottom: 1px solid #f0d5b3;
+  font-family: "Lora", Georgia, serif;
   font-size: 1.3rem;
   font-weight: 600;
   line-height: 1.35;
@@ -626,62 +642,63 @@ section.section-11 li {
   text-align: center;
 }
 
-/* ratlla vertical entre elements (no a la primera) */
-.chips li + li {
-  border-left: 1px solid #f0d5b3;
-}
-
 /* Llista de senyals de risc (section 7)
-   Un sol panell blanc; cada senyal és una fila separada per una línia fina */
+   Cada senyal és una fila amb el seu número (01, 02...), separada per una línia fina */
 .signals {
   list-style: none;
   padding: 0;
-  margin: 20px 0 24px;
-  background: #fff;
-  border: 1px solid #f0d5b3;
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(31, 34, 56, 0.06);
-  overflow: hidden;
+  margin: 0;
+  counter-reset: senyal; /* comença a comptar els senyals */
 }
 
 .signals li {
-  padding: 16px 26px;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  padding: 28px 0;
+  border-bottom: 1px solid #e3d9cc;
+  counter-increment: senyal; /* suma 1 a cada senyal */
 }
 
-.signals li + li {
-  border-top: 1px solid #f0d5b3;
+/* El número surt del comptador, no cal escriure'l a l'HTML */
+.signals li::before {
+  content: counter(senyal, decimal-leading-zero);
+  padding-top: 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+/* Nota important: una ratlla vermella a sobre i separada de la resta del text */
+.section-7 .callout {
+  margin-top: 60px;
+}
+.section-7 .callout::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 16px;
+  background: #f26659;
 }
 
 /* Llista de lleis (section 9)
-   Un sol panell blanc ben tancat (vora + radi), amb dues columnes
-   (nom de la llei | explicació) i una línia fina entre cada fila */
+   Cada llei té el nom a sobre i l'explicació a sota, separades per una línia fina */
 .laws {
   list-style: none;
   padding: 0;
   margin: 24px 0 0;
-  background: #fff;
-  border: 1px solid #f0d5b3;
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(31, 34, 56, 0.06);
-  overflow: hidden; /* perquè res no sobresurti de les vores arrodonides */
 }
 
 .laws li {
-  display: grid;
-  grid-template-columns: minmax(180px, 300px) 1fr;
-  column-gap: 40px;
-  align-items: baseline;
-  padding: 22px 32px;
-}
-
-.laws li + li {
-  border-top: 1px solid #f0d5b3;
+  padding: 28px 0;
+  border-bottom: 1px solid #f0d5b3;
 }
 
 /* Nom de la llei */
 .laws strong {
-  font-family: "Source Serif 4", Georgia, serif;
-  font-size: 1.15rem;
+  display: block;
+  margin-bottom: 14px;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.35;
   color: #1f2238;
@@ -689,23 +706,47 @@ section.section-11 li {
 
 /* Peu de pàgina */
 footer {
-  padding: 24px 5%;
-  background: #1f2238;
-  color: #fdf3e4;
+  padding: 0 max(5%, calc((100% - 1100px) / 2)) 40px;
+  background: #fdf3e3;
+  color: #1f2238;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+}
+
+footer p {
+  margin: 0;
+  padding-top: 40px;
+  border-top: 1px solid #e3d9cc;
 }
 
 /* Pantalles petites */
 @media (max-width: 800px) {
+  /* Tot passa a una sola columna */
   .cards,
-  .comparison {
+  .comparison,
+  .dues-columnes,
+  .video-columnes,
+  .factors {
     grid-template-columns: 1fr;
   }
 
-  .caixa-blava {
-    padding: 24px;
+  .dues-columnes {
+    gap: 30px;
   }
+  .comparison {
+    gap: 40px;
+  }
+
+  /* Vídeo: la ratlla vertical passa a ser horitzontal, sota el títol */
+  .video-columnes {
+    gap: 24px;
+  }
+  .video-titol {
+    padding: 0 0 20px;
+    border-right: none;
+    border-bottom: 1px solid #f26659;
+  }
+
   .consequencies {
     grid-template-columns: 1fr;
   }
@@ -713,38 +754,37 @@ footer {
     grid-column: auto;
   }
 
-  #desp-header-language {
+  #desp-header-language,
+  #desp-header-sobrenos {
     margin-left: 0;
-  }
-
-  .laws li {
-    grid-template-columns: 1fr;
-    row-gap: 6px;
-  }
-
-  .chips li {
-    flex-basis: 100%; /* una per fila */
-  }
-  .chips li + li {
-    border-left: none;
-    border-top: 1px solid #f0d5b3;
   }
 
   header {
     gap: 10px;
   }
 
-  header span {
-    border-right: none;
-    padding-right: 0;
+  section {
+    padding: 56px 5%;
   }
 
+  /* Hero: el text a dalt i la imatge a sota, amb els marges normals */
   section.section-1 {
-    background-image:
-      linear-gradient(rgba(31, 34, 56, 0.72), rgba(31, 34, 56, 0.72)),
-      url("../img/primerFons.png");
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 40px 5%;
   }
   .section-1 h1 {
+    font-size: 2.2rem;
+  }
+  .hero-img {
+    height: 240px;
+    border-radius: 50px 0 50px 0;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+  }
+  .section-10 h2 {
     font-size: 2rem;
   }
 }
