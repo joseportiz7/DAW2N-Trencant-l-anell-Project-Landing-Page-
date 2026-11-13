@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tipus de lletra (Google Fonts), els mateixos que a la web principal -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/jocweb.css" />
+    <link rel="stylesheet" href="../assets/css/joc.css" />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+    <title>Rompiendo el anillo</title>
+  </head>
+  <body>
+    <header>
+      <a href="main.html">
+        <img
+          src="../assets/img/logo.svg"
+          width="80"
+          height="80"
+          alt="Logo de Rompiendo el anillo"
+        />
+      </a>
+      <span>Rompiendo el anillo</span>
+      <select id="desp-header-language">
+        <option id="catala" value="../ca/joc.html">Català</option>
+        <option id="castella" value="joc.html" selected>Castellano</option>
+      </select>
+      <button id="quick-exit">Esc</button>
+    </header>
+
+    <main>
+      <!-- Títol i explicació -->
+      <section class="joc-hero">
+        <h1>¿Cómo será mi futuro?</h1>
+        <p>
+          Una historia interactiva. Toma decisiones y descubre cómo pedir
+          ayuda. Sin tiempo ni prisa, y sin guardar nada: ni las respuestas ni
+          el progreso.
+        </p>
+        <a class="btn btn-outline" href="main.html">Volver al inicio</a>
+      </section>
+
+      <!-- Zona del joc -->
+      <section class="joc-xat" id="xat">
+        <div class="joc-targeta">
+          <h2>El chat que no deberías ignorar</h2>
+
+          <!-- Pantalla d'inici: context + selecció de personatge (es genera des de xat.js) -->
+          <div id="joc-inici">
+            <div id="joc-intro"></div>
+            <fieldset class="joc-fieldset">
+              <legend>Elige tu personaje</legend>
+              <div class="joc-personatges" id="joc-personatges"></div>
+            </fieldset>
+            <p class="joc-avis" id="joc-avis"></p>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="joc-comencar"
+              disabled
+            >
+              Empezar la historia
+            </button>
+          </div>
+
+          <!-- Partida: s'amaga fins que es tria un personatge -->
+          <div id="joc-partida" hidden>
+            <div class="joc-progres">
+              <span id="xat-progres-text"></span>
+              <div class="joc-barra">
+                <div class="joc-barra-omple" id="xat-barra"></div>
+              </div>
+            </div>
+
+            <div
+              class="xat-fil"
+              id="xat-fil"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="xat-opcions" id="xat-opcions"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Esta web no utiliza rastreadores ni redes sociales incrustadas.
+      </p>
+    </footer>
+    <script src="../assets/js/methods.js"></script>
+    <script src="../assets/js/data/xat-data-es.js"></script>
+    <script src="../assets/js/xat.js"></script>
+  </body>
+</html>

@@ -23,3 +23,13 @@ function initSortidaRapida() {
     if (event.key === "Escape") quickExit();
   });
 }
+
+// Selector d'idioma: en canviar-lo, anem a la pàgina de l'altre idioma.
+// Cada <option> té al value l'adreça de la seva pàgina (p. ex. main-es.html).
+function initSelectorIdioma() {
+  var desplegable = document.getElementById("desp-header-language");
+  if (!desplegable) return;
+  desplegable.addEventListener("change", function () {
+    window.location.href = desplegable.value;
+  });
+}

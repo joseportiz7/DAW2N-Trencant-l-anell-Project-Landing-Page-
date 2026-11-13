@@ -50,7 +50,15 @@
     opcions.textContent = "";
 
     progresText.textContent =
-      personatge.nom + " · Escena " + (i + 1) + " de " + escenes.length;
+      personatge.nom +
+      " · " +
+      XAT_TEXTOS.escena +
+      " " +
+      (i + 1) +
+      " " +
+      XAT_TEXTOS.de +
+      " " +
+      escenes.length;
     barra.style.width = ((i + 1) / escenes.length) * 100 + "%";
 
     afegir(e.titol, "titol");
@@ -95,7 +103,7 @@
     if (e.nota) afegir(e.nota, "nota");
 
     opcions.textContent = "";
-    var seguent = crearBoto("Continua", "btn btn-primary", function () {
+    var seguent = crearBoto(XAT_TEXTOS.continua, "btn btn-primary", function () {
       mostrarEscena(index + 1);
     });
     opcions.appendChild(seguent);
@@ -109,7 +117,7 @@
     afegir(e.fi, "nota");
 
     opcions.textContent = "";
-    var reinicia = crearBoto("Tornar a jugar", "btn btn-primary", function () {
+    var reinicia = crearBoto(XAT_TEXTOS.tornarAJugar, "btn btn-primary", function () {
       mostrarInici(); // tornem a la pantalla d'inici per triar personatge
     });
     opcions.appendChild(reinicia);
@@ -193,5 +201,6 @@
   }
 
   initSortidaRapida();
+  initSelectorIdioma();
   construirInici();
 })();

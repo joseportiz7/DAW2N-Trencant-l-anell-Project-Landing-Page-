@@ -11,6 +11,14 @@ var XAT_INTRO = {
   avis: "Si en algun moment vols sortir, prem Esc o el botó Esc de la capçalera.",
 };
 
+// Textos fixos del joc (progrés i botons). xat.js els fa servir.
+var XAT_TEXTOS = {
+  escena: "Escena",
+  de: "de",
+  continua: "Continua",
+  tornarAJugar: "Tornar a jugar",
+};
+
 // Història de la Hanna (en primera persona: la protagonista ets tu)
 var XAT_ESCENES_HANNA = [
   {

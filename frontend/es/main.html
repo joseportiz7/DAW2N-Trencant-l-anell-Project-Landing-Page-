@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Logo principal de la finestra -->
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tipus de lletra (Google Fonts) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <title>Rompiendo el anillo</title>
+  </head>
+  <body>
+    <header>
+      <a href="main.html">
+        <img
+          src="../assets/img/logo.svg"
+          width="80"
+          height="80"
+          alt="Logo de Rompiendo el anillo"
+        />
+      </a>
+      <span>Rompiendo el anillo</span>
+
+      <select id="desp-header-sobrenos">
+        <option value="" selected disabled hidden>Sobre nosotros</option>
+        <option value="que-es">¿Qué es?</option>
+        <option value="per-que-es-produeixen">¿Por qué se producen?</option>
+        <option value="diferencia">Concertado o forzado</option>
+        <option value="a-qui-afecta">¿A quién afecta?</option>
+        <option value="situacio-de-risc">Señales de riesgo</option>
+        <option value="consequencies">Consecuencias</option>
+        <option value="llei">¿Qué dice la ley?</option>
+        <option value="com-demanar-ajuda">Cómo pedir ayuda</option>
+        <option value="recursos">Recursos</option>
+        <option value="navega-amb-seguretat">Navegar con seguridad</option>
+      </select>
+
+      <button
+        id="btn-header-joc"
+        class="btn btn-primary"
+        type="button"
+        data-href="joc.html"
+      >
+        ¿Cómo será mi futuro?
+      </button>
+
+      <select id="desp-header-language">
+        <option id="catala" value="../ca/main.html">Català</option>
+        <option id="castella" value="main.html" selected>Castellano</option>
+      </select>
+
+      <button id="quick-exit">Esc</button>
+    </header>
+
+    <main>
+      <section class="section-1">
+        <div class="hero-text">
+          <p class="eyebrow">Información, apoyo y libertad</p>
+          <h1>No estás sola. No estás solo.</h1>
+          <p class="section-1-descripcio">
+            Si alguien te ha obligado, o te está presionando, para que te cases,
+            tienes derecho a decir que no. Aquí encontrarás información clara y
+            maneras de pedir ayuda con seguridad.
+          </p>
+          <div class="btns-section1">
+            <button
+              class="btn-section1-demanar-ajuda"
+              data-scroll="com-demanar-ajuda"
+            >
+              Quiero pedir ayuda
+            </button>
+            <button
+              class="btn-section1-vull-entendre-que-passa"
+              data-scroll="que-es"
+            >
+              Quiero entender lo que pasa
+            </button>
+          </div>
+          <p class="section-1-textextra">
+            Si estás en peligro ahora mismo, llama al <b>088</b>.
+          </p>
+        </div>
+        <img
+          class="hero-img"
+          src="../assets/img/primerFons.png"
+          alt="Ilustración de tres mujeres de caras y orígenes diferentes"
+        />
+      </section>
+
+      <section class="section-2" id="que-es">
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">Entender</p>
+            <h2>¿Qué es un matrimonio forzado?</h2>
+          </div>
+          <div class="col-text">
+            <p>
+              Un matrimonio forzado es la unión de dos personas en la que, como
+              mínimo, una de ellas no ha dado su consentimiento libre para
+              casarse. Esto quiere decir que se casa porque se siente obligada o
+              presionada por otras personas, a menudo por la familia o por su
+              entorno.
+            </p>
+            <p>
+              Esta presión no siempre se manifiesta mediante la fuerza física.
+              También puede ser psicológica o emocional, a través de amenazas,
+              chantajes, manipulaciones o sentimientos de culpa.
+            </p>
+            <p class="destacat">
+              <b>
+                Lo más importante es entender que todo el mundo tiene derecho a
+                decidir con quién quiere casarse y cuándo quiere hacerlo.
+                Nadie puede obligar a otra persona a contraer matrimonio.
+              </b>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-3" id="per-que-es-produeixen">
+        <p class="eyebrow">Las causas</p>
+        <h2>¿Por qué se producen los matrimonios forzados?</h2>
+        <p>
+          Los motivos pueden ser distintos según cada situación y cada familia.
+          Algunos de los factores que pueden influir son:
+        </p>
+        <ul class="factors">
+          <li>
+            <strong>Presión familiar</strong>
+            La familia decide con quién tiene que casarse una persona sin tener
+            en cuenta su opinión.
+          </li>
+          <li>
+            <strong>Honor familiar</strong>
+            Se considera que el matrimonio es una manera de mantener o proteger
+            la reputación de la familia.
+          </li>
+          <li>
+            <strong>Control sobre las mujeres</strong>
+            Se limita la libertad de las mujeres para decidir sobre su propia
+            vida y su futuro.
+          </li>
+          <li>
+            <strong>Motivos económicos</strong>
+            El matrimonio puede estar relacionado con intereses económicos o
+            familiares.
+          </li>
+          <li>
+            <strong>Presiones sociales</strong>
+            La persona siente que tiene que casarse para cumplir las
+            expectativas de su comunidad o de su entorno.
+          </li>
+        </ul>
+        <p>
+          Es importante recalcar que estas situaciones no se pueden atribuir a
+          una cultura o religión concreta. Los matrimonios forzados deben
+          entenderse como una forma de violencia machista y una vulneración de
+          los derechos humanos, sin caer en estereotipos ni prejuicios hacia
+          ninguna comunidad.
+        </p>
+      </section>
+
+      <section class="section-4" id="video">
+        <div class="video-columnes">
+          <div class="video-titol">
+            <p class="eyebrow">Para saber más</p>
+            <h2>Vídeo informativo</h2>
+          </div>
+          <p>
+            Es un matrimonio en el que una de las personas, o las dos, no ha
+            podido elegir libremente. La presión puede venir de la familia o del
+            entorno, y puede ser amenaza, chantaje emocional, control o
+            violencia.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-5" id="diferencia">
+        <p class="eyebrow">Poder decidir</p>
+        <h2>Diferencia entre matrimonio concertado y matrimonio forzado</h2>
+        <p>
+          Es importante saber diferenciar estos dos conceptos, ya que no son lo
+          mismo.
+        </p>
+        <div class="comparison">
+          <div class="comparison-card comparison-card--ok">
+            <h3>Matrimonio concertado</h3>
+            <p class="comparison-tag">Hay libertad para decidir.</p>
+            <p>
+              Las familias pueden proponer u organizar una unión entre dos
+              personas, pero ambas tienen derecho a aceptarla o rechazarla sin
+              sufrir presiones ni amenazas.
+            </p>
+          </div>
+          <div class="comparison-card comparison-card--no">
+            <h3>Matrimonio forzado</h3>
+            <p class="comparison-tag">No hay libertad para decidir.</p>
+            <p>
+              Una o las dos personas se ven obligadas a casarse por presiones,
+              amenazas, chantajes u otras formas de coacción.
+            </p>
+          </div>
+        </div>
+        <p class="callout">
+          <strong>
+            La diferencia principal no es quién organiza la boda, sino si las
+            personas pueden decidir libremente si quieren casarse o no.
+          </strong>
+        </p>
+      </section>
+
+      <section class="section-6" id="a-qui-afecta">
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">Una realidad diversa</p>
+            <h2>¿A quién afecta?</h2>
+            <p>
+              Los matrimonios forzados afectan principalmente a mujeres y
+              chicas, pero también pueden sufrirlos:
+            </p>
+          </div>
+          <div class="col-text">
+            <ul class="chips">
+              <li>Hombres y chicos</li>
+              <li>Personas con discapacidad</li>
+              <li>Personas del colectivo LGTBIQ+</li>
+            </ul>
+            <p class="callout">
+              Pueden darse a cualquier edad y origen, aunque hay que prestar
+              especial atención a las niñas y adolescentes, que pueden ser más
+              vulnerables ante las presiones familiares.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-7" id="situacio-de-risc">
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">Reconocer las señales</p>
+            <h2>¿Cómo podemos identificar una situación de riesgo?</h2>
+            <p>
+              No siempre es fácil detectar un posible matrimonio forzado,
+              porque muchas veces la presión se produce dentro del ámbito
+              familiar y no es visible para las personas de fuera.
+            </p>
+            <p>Algunas señales que nos pueden hacer sospechar son:</p>
+            <p class="callout">
+              <strong>Importante:</strong> estas señales no confirman por sí
+              solas que exista un matrimonio forzado, pero pueden indicar que
+              una persona necesita apoyo y que hay que escucharla sin juzgarla.
+            </p>
+          </div>
+          <ul class="signals">
+            <li>
+              La persona explica que su familia ha decidido con quién tiene que
+              casarse.
+            </li>
+            <li>
+              Muestra preocupación o miedo cuando se habla de su futuro
+              matrimonio.
+            </li>
+            <li>Siente que no puede expresar que no quiere casarse.</li>
+            <li>
+              Recibe presiones, amenazas o chantajes para aceptar el
+              matrimonio.
+            </li>
+            <li>Tiene miedo de las consecuencias que podría tener rechazarlo.</li>
+            <li>
+              La familia organiza una boda sin tener en cuenta su voluntad.
+            </li>
+            <li>
+              Se producen cambios importantes en su vida relacionados con un
+              posible matrimonio que no desea.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-8" id="consequencies">
+        <p class="eyebrow">El impacto en la vida</p>
+        <h2>¿Qué consecuencias puede tener?</h2>
+        <p>
+          Un matrimonio forzado puede afectar a distintos ámbitos de la vida de
+          una persona y tener consecuencias que se mantienen a lo largo del
+          tiempo.
+        </p>
+        <ul class="consequencies">
+          <li>
+            <strong>Emocionales y psicológicas</strong>
+            Puede provocar miedo, angustia, inseguridad, tristeza y pérdida de
+            autoestima.
+          </li>
+          <li>
+            <strong>Sociales y familiares</strong>
+            Puede generar aislamiento, pérdida de relaciones personales y
+            dificultades para mantener el contacto con personas de confianza.
+          </li>
+          <li>
+            <strong>Educativas</strong>
+            Puede dificultar o interrumpir los estudios y limitar las
+            oportunidades de formación.
+          </li>
+          <li>
+            <strong>Económicas y laborales</strong>
+            Puede reducir la independencia económica y las posibilidades de
+            acceder al mundo laboral.
+          </li>
+          <li>
+            <strong>Personales</strong>
+            Puede impedir que la persona tome decisiones sobre su propio
+            futuro, sus relaciones y su proyecto de vida.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section-9" id="llei">
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">Tus derechos</p>
+            <h2>¿Qué dice la ley?</h2>
+            <p>
+              El matrimonio forzado está reconocido en Cataluña como una forma
+              de violencia machista y una vulneración de los derechos humanos.
+            </p>
+            <p>
+              La legislación establece que el matrimonio debe contar con el
+              consentimiento libre y pleno de las dos personas. Por lo tanto,
+              nadie puede ser obligado a casarse contra su voluntad.
+            </p>
+          </div>
+          <div class="col-text">
+            <p>En Cataluña, cabe destacar:</p>
+            <ul class="laws">
+              <li>
+                <strong>Ley 5/2008</strong>
+                Reconoce el matrimonio forzado como una manifestación de
+                violencia machista.
+              </li>
+              <li>
+                <strong>Ley 17/2020</strong>
+                Modifica la Ley 5/2008 e incorpora el matrimonio forzado dentro
+                de las formas de violencia machista en el ámbito familiar.
+              </li>
+              <li>
+                <strong
+                  >Modelo de abordaje de los matrimonios forzados (2023)</strong
+                >
+                Establece las bases para prevenir estas situaciones,
+                detectarlas y garantizar el acompañamiento y la recuperación de
+                las personas afectadas.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-10" id="com-demanar-ajuda">
+        <p class="eyebrow">Demos el primer paso</p>
+        <h2>Cómo pedir ayuda</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Si estás en peligro ahora</h3>
+            <p>
+              Llama al <strong>088</strong> o al <strong>112</strong>. Puedes
+              decir solo tu ubicación; no hace falta que expliques nada más.
+            </p>
+            <ul class="contactes">
+              <li>
+                <strong><a href="tel:112">112</a> – Emergencias:</strong>
+                peligro inmediato o agresiones. Gratuito, 24 h.
+              </li>
+              <li>
+                <strong>Mossos d'Esquadra:</strong> protección policial y
+                denuncias. WhatsApp 601&nbsp;001&nbsp;112, 24 h, o
+                presencialmente en comisarías.
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Si necesitas hablar con alguien</h3>
+            <p>
+              Un servicio de atención especializado puede escucharte y
+              orientarte sin obligarte a nada.
+            </p>
+            <ul class="contactes">
+              <li>
+                <strong>SIAD Girona:</strong> apoyo psicológico, jurídico y
+                social.
+                <a href="tel:972222478">972&nbsp;222&nbsp;478</a>. C. Joan
+                Reglà, 16, Girona. De lunes a viernes, 9–15 h; tardes con cita
+                previa.
+              </li>
+              <li>
+                <strong>Valentes i Acompanyades:</strong> acompañamiento
+                especializado a jóvenes en riesgo de matrimonio forzado.
+                <a href="tel:605254255">605&nbsp;254&nbsp;255</a>. C. Mestre
+                Francesc Civil, 3, Girona.
+              </li>
+              <li>
+                <strong
+                  ><a href="tel:900900120">900&nbsp;900&nbsp;120</a> – Línea de
+                  atención a las violencias machistas:</strong
+                >
+                apoyo psicológico, asesoramiento jurídico y orientación.
+                Gratuito, confidencial y 24 h.
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Si todavía no lo tienes claro</h3>
+            <p>
+              No hace falta decidirlo todo hoy. Lee, tómate tu tiempo y vuelve
+              cuando lo necesites.
+            </p>
+            <ul class="contactes">
+              <li>
+                <strong>SIE Gironès:</strong> atención psicológica, social y
+                jurídica integral a mujeres que sufren violencia machista.
+                <a href="tel:972406555">972&nbsp;406&nbsp;555</a>. Plaça del
+                Veïnat, 11, 3.º, Salt.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-11" id="navega-amb-seguretat">
+        <div class="dues-columnes">
+          <div class="col-titol">
+            <p class="eyebrow">Cuida tu privacidad</p>
+            <h2>Navegar con seguridad</h2>
+          </div>
+          <ul>
+            <li>
+              Usa el botón <strong>Salir ya</strong> o la tecla
+              <strong>Esc</strong> si alguien se acerca.
+            </li>
+            <li>Abre esta web en una ventana de incógnito o privada.</li>
+            <li>Borra el historial del navegador cuando termines.</li>
+            <li>
+              Si el teléfono lo puede revisar otra persona, valora usar un
+              dispositivo seguro.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Esta web no utiliza rastreadores ni redes sociales incrustadas.
+      </p>
+    </footer>
+    <script src="../assets/js/methods.js"></script>
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>

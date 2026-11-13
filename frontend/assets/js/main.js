@@ -16,8 +16,8 @@ document.querySelectorAll("[data-scroll]").forEach(function (boto) {
 // Fem la crida al mètode per al botó d'exit de la web
 initSortidaRapida();
 
-// Selector d'idioma: de moment només és una base.
-// Quan hi hagi traduccions, aquí es redirigirà a /ca/, /es/, /en/ o es carregaran textos.
+// Fem la crida al mètode del selector d'idioma (català / castellà)
+initSelectorIdioma();
 
 // Desplaça la pàgina fins a la secció amb aquest id.
 // La capçalera és fixa i en mòbil fa més alçada (salta de fila), així que
@@ -51,5 +51,5 @@ if (desplegable) {
   });
 }
 
-// Selector d'idioma: de moment només és una base.
-// Quan hi hagi traduccions, aquí es redirigirà a /ca/, /es/, /en/ o es carregaran textos.
+// Selector d'idioma: el codi és a methods.js (initSelectorIdioma).
+// Quan hi hagi més idiomes, només cal afegir un <option> més amb la seva pàgina.
