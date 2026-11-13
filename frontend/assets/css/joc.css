@@ -3,21 +3,29 @@
    Els estils de la pàgina (capçalera, botons, hero, peu) són a jocweb.css.
    Ordre de càrrega: primer jocweb.css i després joc.css. */
 
-/* secció i targeta del joc */
+/* secció i targeta del joc
+   (el fons és el mateix color alternat que fa servir main.css) */
+   
 section.joc-xat {
-  background: #fdf3e4;
-  padding: 56px 5% 72px;
+  background: #fdf3e3;
+  padding: 56px max(5%, calc((100% - 1100px) / 2)) 72px;
 }
 
 .joc-targeta {
   max-width: 640px;
   margin: 0 auto;
   padding: 28px;
-  background: #fff;
+  background: #fff7eb;
   border: 1px solid #f0d5b3;
-  border-top: 5px solid #f26659;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(31, 34, 56, 0.1);
+  border-radius: 20px;
+}
+
+/* títol de la targeta: ratlla vermella a sota, com els títols de main.css */
+.joc-targeta h2 {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f26659;
+  font-size: 1.7rem;
 }
 
 /* progrés ("escena 1 de 5" + barra) */
@@ -27,7 +35,7 @@ section.joc-xat {
   gap: 14px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #3d3a4f;
+  color: #1f2238;
 }
 
 .joc-barra {
@@ -42,42 +50,43 @@ section.joc-xat {
 .joc-barra-omple {
   width: 20%;
   height: 100%;
-  background: linear-gradient(90deg, #f26659, #faa43f);
+  background: #faa43f;
   border-radius: 4px;
   transition: width 0.3s;
 }
 
-/* botons de resposta */
+/* botons de resposta (el mateix estil que el botó secundari de main.css) */
 .joc-resposta {
   padding: 14px 20px;
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: #1f2238;
-  background: #fff;
-  border: 2px solid #f0d5b3;
+  background: transparent;
+  border: 1px solid #1f2238;
   border-radius: 999px;
   cursor: pointer;
   transition:
     background-color 0.2s,
-    border-color 0.2s,
+    color 0.2s,
     transform 0.1s,
     box-shadow 0.2s;
 }
 
-.joc-resposta:hover {
-  background: #fdf3e4;
-  border-color: #faa43f;
+/* :not(:disabled) perquè els botons bloquejats no reaccionin al ratolí */
+.joc-resposta:hover:not(:disabled) {
+  background: #1f2238;
+  color: #fff;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.12);
+  box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
 }
 
-.joc-resposta:active {
+.joc-resposta:active:not(:disabled) {
   transform: translateY(0);
   box-shadow: none;
 }
 
-/* anell de focus (teclat) */
+/* anell de focus doble (teclat) */
 .joc-resposta:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 2px;
@@ -120,11 +129,14 @@ section.joc-xat {
   border-radius: 16px;
 }
 
+/* títol de l'escena, amb la lletra serif dels títols */
 .xat-titol {
   align-self: center;
   max-width: 100%;
   padding: 0;
-  font-weight: 800;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
   color: #1f2238;
 }
 
@@ -140,13 +152,13 @@ section.joc-xat {
 .xat-pregunta {
   align-self: flex-start;
   padding-left: 0;
-  font-weight: 700;
+  font-weight: 600;
   color: #1f2238;
 }
 
 .xat-narracio {
   align-self: flex-start;
-  background: #fdf3e4;
+  background: #fdf3e3;
   border-bottom-left-radius: 4px;
 }
 
@@ -159,16 +171,17 @@ section.joc-xat {
 
 .xat-resultat {
   align-self: flex-start;
-  background: #fff;
+  background: #fff7eb;
   border: 1px solid #f0d5b3;
   border-bottom-left-radius: 4px;
 }
 
+/* nota: ratlla taronja a l'esquerra, com el missatge destacat de main.css */
 .xat-nota {
   align-self: stretch;
   max-width: 100%;
-  background: #fdf3e4;
-  border-left: 5px solid #faa43f;
+  background: #fdf3e3;
+  border-left: 4px solid #faa43f;
   border-radius: 10px;
 }
 
@@ -182,9 +195,11 @@ section.joc-xat {
   border-radius: 14px;
 }
 
+/* la resposta triada (ja bloquejada) queda en taronja */
 .xat-opcio.seleccionada {
-  background: #fdf3e4;
+  background: #faa43f;
   border-color: #faa43f;
+  color: #1f2238;
 }
 
 /* pantalles petites */

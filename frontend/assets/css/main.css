@@ -23,19 +23,19 @@ section:focus {
 
 body {
   margin: 0;
-  /* Lletra del text: Inter (si no carrega, la del sistema) */
-  font-family: "Inter", system-ui, sans-serif;
+  /* Lletra del text: Afacad (si no carrega, la del sistema) */
+  font-family: "Afacad", system-ui, sans-serif;
   background-color: #fff7eb;
   color: #2d2f45;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   line-height: 1.7;
 }
 
 h1,
 h2,
 h3 {
-  /* Els títols amb lletra serif, més elegant */
-  font-family: "Lora", Georgia, serif;
+  /* Els títols fan servir la mateixa lletra que el text */
+  font-family: "Afacad", system-ui, sans-serif;
   font-weight: 700;
   color: #1f2238;
   line-height: 1.25;
@@ -43,13 +43,13 @@ h3 {
 
 h2 {
   margin: 0 0 20px;
-  font-size: 2.1rem;
+  font-size: 2.3rem;
 }
 
 /* Text petit en majúscules que hi ha damunt dels títols */
 .eyebrow {
   margin: 0 0 14px;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #1f2238;
@@ -77,8 +77,8 @@ header img {
 
 header span {
   margin-right: 6px;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.35rem;
+  font-family: "Afacad", system-ui, sans-serif;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #1f2238;
 }
@@ -89,7 +89,7 @@ header select {
   -webkit-appearance: none;
   padding: 9px 20px 9px 4px;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #1f2238;
   border: none;
@@ -132,7 +132,7 @@ header img {
   justify-content: center;
   padding: 10px 20px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
@@ -197,7 +197,7 @@ header select:focus-visible {
 #btn-header-joc {
   padding: 9px 22px;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
   color: #1f2238;
@@ -222,7 +222,7 @@ header select:focus-visible {
 #btn-escapepag {
   padding: 8px 18px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: #fff;
@@ -283,7 +283,7 @@ section {
   margin-top: 28px;
   padding-top: 28px;
   border-top: 1px solid #f0d5b3;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   color: #1f2238;
 }
 
@@ -300,12 +300,12 @@ section.section-1 {
 
 .section-1 h1 {
   margin: 0 0 24px;
-  font-size: 3.4rem;
+  font-size: 3.6rem;
 }
 .section-1-descripcio {
   max-width: 420px;
   margin: 0 0 40px;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
 }
 
 /* Imatge del hero: només arrodonida a dalt a l'esquerra i a baix a la dreta */
@@ -329,7 +329,7 @@ section.section-1 {
 .btns-section1 button {
   padding: 14px 28px;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.2;
   border: 1px solid transparent;
@@ -378,7 +378,7 @@ section.section-1 {
 /* Missatge d'emergència destacat */
 .section-1-textextra {
   margin: 30px 0 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 600;
   padding-left: 12px;
   border-left: 4px solid #faa43f;
@@ -434,7 +434,7 @@ section.section-11 li {
    La primera (la urgent) és fosca; les altres no tenen caixa i porten una
    ratlla vermella sota el títol. No són clicables, per això sense hover. */
 .section-10 h2 {
-  font-size: 2.8rem;
+  font-size: 3rem;
 }
 
 .cards {
@@ -452,7 +452,7 @@ section.section-11 li {
   margin: 0 0 24px;
   padding-bottom: 36px;
   border-bottom: 2px solid #f26659;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
 }
 
 .card p {
@@ -493,7 +493,7 @@ section.section-11 li {
 .factors strong {
   display: block;
   margin-bottom: 8px;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   color: #1f2238;
 }
 
@@ -516,7 +516,7 @@ section.section-11 li {
 .video-columnes > p {
   align-self: center;
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.25rem;
 }
 
 /* Conseqüències (section 8)
@@ -554,8 +554,8 @@ section.section-11 li {
 .consequencies strong {
   display: block;
   margin-bottom: 10px;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.3rem;
+  font-family: "Afacad", system-ui, sans-serif;
+  font-size: 1.45rem;
   font-weight: 600;
   color: #fff;
 }
@@ -587,7 +587,7 @@ section.section-11 li {
   margin: 0 0 20px;
   padding-bottom: 12px;
   border-bottom: 2px solid;
-  font-size: 1.6rem;
+  font-size: 1.75rem;
 }
 .comparison-card--ok h3 {
   border-color: #faa43f;
@@ -615,8 +615,8 @@ section.section-11 li {
   border-top: 1px solid #f0d5b3;
 }
 .section-5 .callout strong {
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.5rem;
+  font-family: "Afacad", system-ui, sans-serif;
+  font-size: 1.65rem;
   font-weight: 700;
   line-height: 1.5;
   color: #1f2238;
@@ -633,8 +633,8 @@ section.section-11 li {
 .chips li {
   padding: 18px 0;
   border-bottom: 1px solid #f0d5b3;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.3rem;
+  font-family: "Afacad", system-ui, sans-serif;
+  font-size: 1.45rem;
   font-weight: 600;
   line-height: 1.35;
   color: #1f2238;
@@ -662,7 +662,7 @@ section.section-11 li {
 .signals li::before {
   content: counter(senyal, decimal-leading-zero);
   padding-top: 4px;
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   letter-spacing: 0.1em;
 }
 
@@ -696,8 +696,8 @@ section.section-11 li {
 .laws strong {
   display: block;
   margin-bottom: 14px;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.35rem;
+  font-family: "Afacad", system-ui, sans-serif;
+  font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.35;
   color: #1f2238;
@@ -709,7 +709,7 @@ footer {
   background: #fdf3e3;
   color: #1f2238;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
 }
 
 footer p {
@@ -773,7 +773,7 @@ footer p {
     padding: 40px 5%;
   }
   .section-1 h1 {
-    font-size: 2.2rem;
+    font-size: 2.4rem;
   }
   .hero-img {
     height: 240px;
@@ -781,9 +781,9 @@ footer p {
   }
 
   h2 {
-    font-size: 1.7rem;
+    font-size: 1.9rem;
   }
   .section-10 h2 {
-    font-size: 2rem;
+    font-size: 2.2rem;
   }
 }
