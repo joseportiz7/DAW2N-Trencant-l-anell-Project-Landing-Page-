@@ -541,6 +541,28 @@ section.section-11 li {
   font-size: 1.25rem;
 }
 
+.video-reproductor {
+  margin-top: 48px;
+  overflow: hidden;
+  background: #1f2238;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(31, 34, 56, 0.22);
+}
+
+.video-reproductor video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #1f2238;
+}
+
+.video-reproductor:has(video:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1f2238;
+}
+
 /* Conseqüències (section 8)
    Les conseqüències es mostren en 2 columnes.
    No faig servir .factors perquè també la fa servir el section 3 */
@@ -791,6 +813,9 @@ footer p {
     padding: 0 0 20px;
     border-right: none;
     border-bottom: 1px solid #f26659;
+  }
+  .video-reproductor {
+    margin-top: 32px;
   }
 
   .consequencies {
