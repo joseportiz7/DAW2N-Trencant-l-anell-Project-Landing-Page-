@@ -18,7 +18,7 @@ var XAT_TEXTOS = {
   escena: "Escena",
   de: "de",
   continua: "Continuar",
-  tornarAJugar: "Volver a jugar",
+  tornarAJugar: "Volver a empezar",
 };
 
 // Història de la Hanna (en primera persona: la protagonista eres tú)
