@@ -3,13 +3,16 @@
   box-sizing: border-box;
 }
 
-/* Desplaçament suau cap a les seccions. El marge de dalt (scroll-padding-top)
-   és un valor de reserva: el js el recalcula amb l'alçada real de la capçalera. */
+/* Desplaçament suau cap a les seccions. El marge de dalt (scroll-padding-top) */
+/* scroll-behavior fa que els enllaços interns baixin lliscant en comptes de
+   "saltar". El scroll-padding-top evita que la capçalera fixa tapi el títol. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
 
+/* Si la persona té activada l'opció de "reduir animacions" al sistema,
+   desactivem el desplaçament suau (pot marejar a algunes persones). */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -17,10 +20,15 @@ html {
 }
 
 /* la secció rep el focus en arribar-hi, però no cal anell visible */
+/* (el js li posa el focus perquè el teclat i els lectors de pantalla
+   continuïn des d'allà, però no volem una vora estranya a tota la secció) */
 section:focus {
   outline: none;
 }
 
+/* Colors principals que fem servir a tota la web (per no perdre'ns):
+   #fff7eb crema (fons) · #fce4c6 préssec · #1f2238 blau fosc (text/fons)
+   #faa43f taronja (botons) · #f26659 corall (ratlles) · #c0283d vermell (Esc) */
 body {
   margin: 0;
   /* Lletra del text: Afacad (si no carrega, la del sistema) */
@@ -28,9 +36,12 @@ body {
   background-color: #fff7eb;
   color: #2d2f45;
   font-size: 1.1rem;
+  /* line-height 1.7 = molt d'espai entre línies, es llegeix millor */
   line-height: 1.7;
 }
 
+/* Els títols: la lletra la hereten del body, però la tornem a posar
+   perquè els navegadors no la canviïn pel seu compte */
 h1,
 h2,
 h3 {
@@ -41,12 +52,15 @@ h3 {
   line-height: 1.25;
 }
 
+/* Tots els h2 de la web (el tamany es canvia a mòbil, més avall) */
 h2 {
   margin: 0 0 20px;
   font-size: 2.3rem;
 }
 
 /* Text petit en majúscules que hi ha damunt dels títols */
+/* El text a l'HTML està en minúscules; és el CSS (text-transform) qui el
+   posa en majúscules. letter-spacing separa una mica les lletres. */
 .eyebrow {
   margin: 0 0 14px;
   font-size: 0.85rem;
@@ -56,6 +70,10 @@ h2 {
 }
 
 /* Capçalera */
+/* position: sticky = es queda enganxada a dalt mentre fas scroll.
+   z-index: 10 la posa per damunt del contingut.
+   Amb flex-wrap: wrap, en mòbil els elements baixen a una altra fila
+   en comptes de sortir-se de la pantalla. */
 header {
   position: sticky;
   top: 0;
@@ -84,6 +102,9 @@ header span {
 }
 
 /* Desplegables en forma de píndola, amb fletxa pròpia */
+/* appearance: none treu l'aspecte per defecte del navegador (i la seva fletxa).
+   La fletxa nova és un SVG dins del propi CSS (url("data:image/svg+xml...")),
+   així no cal cap fitxer d'imatge a part. El padding-right deixa lloc a la fletxa. */
 header select {
   appearance: none;
   -webkit-appearance: none;
@@ -97,11 +118,13 @@ header select {
   cursor: pointer;
   /* el desplegable s'ajusta al text triat (si no, agafa l'opció més llarga) */
   field-sizing: content;
+  /* Això és per l'icona del cantó del select, la va a buscar directament a internet. */
   background: transparent
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f2238' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     no-repeat right 4px center;
 }
 
+/* En passar el ratolí per sobre, el text es posa vermell */
 header select:hover {
   color: #c0283d;
 }
@@ -112,6 +135,7 @@ header select:hover {
 }
 
 /* L'idioma i el botó Esc queden a la dreta */
+/* margin-left: auto "empeny" aquest element cap a la dreta. */
 #desp-header-language {
   margin-left: auto;
 }
@@ -126,6 +150,8 @@ header img {
 }
 
 /* Botons */
+/* Classe base .btn: la fem servir amb una altra (.btn-primary, .btn-outline...)
+   que només canvia els colors. Funciona tant en <button> com en <a>. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -139,6 +165,7 @@ header img {
   border: 2px solid transparent;
   border-radius: 10px;
   cursor: pointer;
+  /* transition = els canvis (hover) es fan en 0.2s, no de cop */
   transition:
     background-color 0.2s,
     color 0.2s,
@@ -147,16 +174,20 @@ header img {
     box-shadow 0.2s;
 }
 
+/* Hover: el botó puja 1px i li surt una ombra, així "sembla" que es pot prémer */
 .btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 10px rgba(31, 34, 56, 0.2);
 }
+/* Transició al fer click */
 .btn:active {
   transform: translateY(0);
   box-shadow: none;
 }
 
 /* Anell de focus doble (es veu sobre fons clars i foscos) */
+/* :focus-visible només surt quan navegues amb el teclat (Tab), no quan
+   cliques amb el ratolí. El blanc + el blau fosc es veuen sobre qualsevol fons. */
 .btn:focus-visible,
 header select:focus-visible {
   outline: 3px solid #fff;
@@ -193,7 +224,9 @@ header select:focus-visible {
   background: #9d1e31;
 }
 
-/* Botó "Mite o realitat?" de la capçalera */
+/* Botó "Com seria el meu futur?" de la capçalera */
+/* Aquest botó porta l'id #btn-header-joc i no la classe .btn, per això repeteix
+   algunes propietats. */
 #btn-header-joc {
   padding: 9px 22px;
   font-family: inherit;
@@ -218,6 +251,7 @@ header select:focus-visible {
 }
 
 /* Botó Esc (sortida ràpida): té forma de tecla del teclat */
+/* El truc de la "tecla": una vora de sota més gruixuda i més fosca (3px) que fa de volum.*/
 #quick-exit,
 #btn-escapepag {
   padding: 8px 18px;
@@ -241,6 +275,7 @@ header select:focus-visible {
   background: #d03049;
 }
 
+/* En clicar, el botó baixa 2px i la vora s'aprima: sembla que s'enfonsa */
 #quick-exit:active,
 #btn-escapepag:active {
   transform: translateY(2px);
@@ -263,11 +298,14 @@ main {
 
 /* Els costats són el 5%, però en pantalles molt grans el contingut
    no passa de 1100px d'ample (el fons sí que ocupa tota la pantalla) */
+/* max(a, b) tria el valor més gran dels dos. Si la pantalla és petita guanya el 5%;
+   si és molt gran, guanya calc((100% - 1100px) / 2), que deixa just 1100px al mig. */
 section {
   padding: 80px max(5%, calc((100% - 1100px) / 2));
 }
 
 /* Dues columnes: el títol a l'esquerra i el text a la dreta */
+/* 1fr 2fr = la columna de la dreta és el doble d'ampla que la de l'esquerra */
 .dues-columnes {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -290,6 +328,9 @@ section {
 /* Section 1 (HERO)
    Fem servir "section.section-1" perquè les <option> del select
    també tenen la classe section-1 i no han de rebre aquest fons. */
+/* Dues columnes iguals (text | imatge). align-items: center centra les dues
+   verticalment. El padding de baix és més petit (40px) perquè la secció
+   següent ja porta el seu propi espai a dalt. */
 section.section-1 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -302,6 +343,7 @@ section.section-1 {
   margin: 0 0 24px;
   font-size: 3.6rem;
 }
+/* max-width limita l'ample del paràgraf perquè les línies no siguin massa llargues */
 .section-1-descripcio {
   max-width: 420px;
   margin: 0 0 40px;
@@ -309,6 +351,9 @@ section.section-1 {
 }
 
 /* Imatge del hero: només arrodonida a dalt a l'esquerra i a baix a la dreta */
+/* object-fit: cover retalla la imatge per omplir la caixa sense deformar-la.
+   object-position: 65% center decideix quina part es veu (aquí, una mica cap a la dreta).
+   border-radius en 4 valors: dalt-esq, dalt-dre, baix-dre, baix-esq. */
 .hero-img {
   display: block;
   width: 100%;
@@ -342,6 +387,7 @@ section.section-1 {
     box-shadow 0.2s;
 }
 
+/* Primer botó: ple, taronja */
 .btn-section1-demanar-ajuda {
   background: #faa43f;
   color: #1f2238;
@@ -350,6 +396,8 @@ section.section-1 {
   background: #e8901f;
 }
 
+/* Segon botó: només la vora (outline). Hi poso ".btns-section1" al davant per
+   guanyar en especificitat a la regla general de "button" de dalt. */
 .btns-section1 .btn-section1-vull-entendre-que-passa {
   background: transparent;
   color: #1f2238;
@@ -376,6 +424,7 @@ section.section-1 {
 }
 
 /* Missatge d'emergència destacat */
+/* La ratlla taronja de l'esquerra (border-left) fa que es vegi com una nota */
 .section-1-textextra {
   margin: 30px 0 0;
   font-size: 1rem;
@@ -391,6 +440,8 @@ section.section-1 {
    1: Hero · 2: Què és · 3: Per què es produeixen · 4: Vídeo · 5: Concertat o forçat
    6: A qui afecta · 7: Senyals de risc · 8: Conseqüències · 9: Llei
    10: Com demanar ajuda · 11: Navegar amb seguretat */
+/* Les comes serveixen per aplicar la mateixa regla a diversos selectors alhora.
+   Si afegeixo una secció nova, he de posar-la en un d'aquests tres grups. */
 section.section-4,
 section.section-7,
 section.section-10 {
@@ -408,10 +459,12 @@ section.section-9 {
   background: #1f2238;
 }
 
+/* Section 11 (navegar amb seguretat): llista normal amb pastilles (marcadors) fosques */
 section.section-11 ul {
   margin: 0;
   padding-left: 24px;
 }
+/* ::marker és el puntet de la llista */
 section.section-11 li::marker {
   color: #1f2238;
 }
@@ -419,13 +472,12 @@ section.section-11 li {
   margin-bottom: 36px;
 }
 
-/* Targetes (section 10: Com demanar ajuda)
-   La primera (la urgent) és fosca; les altres no tenen caixa i porten una
-   ratlla vermella sota el títol. No són clicables, per això sense hover. */
+/* Targetes (section 10: Com demanar ajuda) */
 .section-10 h2 {
   font-size: 3rem;
 }
 
+/* repeat(3, 1fr) = 3 columnes iguals. */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -450,6 +502,9 @@ section.section-11 li {
 }
 
 /* Llista de serveis dins de cada targeta (amb una fletxa davant, com a la taula) */
+/* list-style: none treu els puntets; la fletxa "→" la poso jo amb ::before.
+   El li és position: relative i la fletxa absolute, així puc col·locar-la
+   a l'esquerra sense que mogui el text (per això el padding-left de 26px). */
 .contactes {
   list-style: none;
   padding: 0;
@@ -471,10 +526,14 @@ section.section-11 li {
 }
 
 /* Els telèfons són enllaços (al mòbil es pot trucar tocant-los) */
+/* color: inherit = l'enllaç té el mateix color que el text del voltant
+   (si no, sortiria blau per defecte) */
 .contactes a {
   color: inherit;
 }
 
+/* La primera targeta (la urgent) té fons fosc, així que tots els textos
+   de dins han de ser clars. :first-child agafa només la primera. */
 .card:first-child {
   background: #1f2238;
   border-radius: 20px;
@@ -498,6 +557,7 @@ section.section-11 li {
   max-width: 640px;
 }
 
+/* 3 columnes; el gap té dos valors: 40px entre files i 48px entre columnes */
 .factors {
   list-style: none;
   padding: 0;
@@ -512,6 +572,8 @@ section.section-11 li {
   border-bottom: 1px solid #f0d5b3;
 }
 
+/* display: block fa que el <strong> ocupi una línia sencera (el títol de dalt)
+   i el text de la descripció quedi a sota */
 .factors strong {
   display: block;
   margin-bottom: 8px;
@@ -535,12 +597,15 @@ section.section-11 li {
   margin-bottom: 0;
 }
 
+/* ".video-columnes > p" = només el paràgraf que és fill directe de la graella.
+   align-self: center el centra verticalment respecte al títol. */
 .video-columnes > p {
   align-self: center;
   margin: 0;
   font-size: 1.25rem;
 }
 
+/* overflow: hidden retalla el vídeo perquè respecti les cantonades rodones */
 .video-reproductor {
   margin-top: 48px;
   overflow: hidden;
@@ -549,6 +614,7 @@ section.section-11 li {
   box-shadow: 0 18px 40px rgba(31, 34, 56, 0.22);
 }
 
+/* aspect-ratio: 16 / 9 manté la proporció d'un vídeo normal quan canvia l'ample */
 .video-reproductor video {
   display: block;
   width: 100%;
@@ -557,6 +623,8 @@ section.section-11 li {
   background: #1f2238;
 }
 
+/* :has() = "si dins hi ha un vídeo amb focus de teclat, dibuixa l'anell al
+   contenidor". Així l'anell es veu bé i no queda tallat per l'overflow. */
 .video-reproductor:has(video:focus-visible) {
   outline: 3px solid #fff;
   outline-offset: 2px;
@@ -567,6 +635,7 @@ section.section-11 li {
    Les conseqüències es mostren en 2 columnes.
    No faig servir .factors perquè també la fa servir el section 3 */
 
+/* "h2 + p" = el paràgraf que va just després del h2 */
 .section-8 h2 + p {
   max-width: 880px;
 }
@@ -601,6 +670,8 @@ section.section-11 li {
 }
 
 /* Caixa destacada (nota important) */
+/* .callout és genèrica: s'usa a diverses seccions i cada secció la retoca
+   més avall (5 i 7). Aquí només hi ha el marge base. */
 .callout {
   margin: 24px 0 0;
 }
@@ -618,6 +689,8 @@ section.section-11 li {
 }
 
 /* Sense caixes: la diferència la marca el color de la ratlla sota el títol */
+/* border-bottom: 2px solid no porta color: el color el posen les dues
+   regles de sota (--ok taronja i --no corall). */
 .comparison-card h3 {
   margin: 0 0 20px;
   padding-bottom: 12px;
@@ -678,6 +751,10 @@ section.section-11 li {
 
 /* Llista de senyals de risc (section 7)
    Cada senyal és una fila amb el seu número (01, 02...), separada per una línia fina */
+/* Comptador CSS: és com una variable que va pujant. Es fa en 3 passos:
+   1) counter-reset a la llista (el posa a 0)
+   2) counter-increment a cada li (suma 1)
+   3) counter() dins d'un ::before (el mostra) */
 .signals {
   list-style: none;
   padding: 0;
@@ -685,6 +762,7 @@ section.section-11 li {
   counter-reset: senyal; /* comença a comptar els senyals */
 }
 
+/* Cada li és una graella de 2 columnes: 50px per al número i la resta per al text */
 .signals li {
   display: grid;
   grid-template-columns: 50px 1fr;
@@ -694,6 +772,7 @@ section.section-11 li {
 }
 
 /* El número surt del comptador, no cal escriure'l a l'HTML */
+/* decimal-leading-zero fa que surti 01, 02, 03... en comptes de 1, 2, 3 */
 .signals li::before {
   content: counter(senyal, decimal-leading-zero);
   padding-top: 4px;
@@ -702,6 +781,8 @@ section.section-11 li {
 }
 
 /* Nota important: una ratlla vermella a sobre i separada de la resta del text */
+/* El ::before amb content: "" serveix per dibuixar una ratlleta decorativa
+   (48px x 3px) sense haver d'afegir cap element a l'HTML. */
 .section-7 .callout {
   margin-top: 60px;
 }
@@ -722,12 +803,13 @@ section.section-11 li {
   margin: 24px 0 0;
 }
 
+
 .laws li {
   padding: 28px 0;
   border-bottom: 1px solid #f0d5b3;
 }
 
-/* Nom de la llei */
+/* Nom de la llei*/
 .laws strong {
   display: block;
   margin-bottom: 14px;
@@ -742,6 +824,10 @@ section.section-11 li {
    Sobre el blau fosc, els títols i els textos passen a color crema,
    els títols petits a blanc i les ratlles a taronja.
    Va després de tots els estils de les seccions perquè guanyi als colors de dalt. */
+
+/* L'ordre importa: si dues regles tenen la mateixa especificitat,
+   guanya la que està més avall al fitxer. Per això aquest bloc no es pot
+   moure més amunt, o els textos es tornarien a veure fosc sobre fosc. */
 .section-3 h2,
 .section-3 p,
 .section-3 li,
@@ -781,6 +867,7 @@ footer {
   font-size: 0.95rem;
 }
 
+/* La línia fina de dalt és el border-top del paràgraf (no del footer).*/
 footer p {
   margin: 0;
   padding-top: 40px;
@@ -788,6 +875,7 @@ footer p {
 }
 
 /* Pantalles petites */
+/* Tot el que hi ha dins només s'aplica si la finestra fa 800px d'ample o menys.*/
 @media (max-width: 800px) {
   /* Tot passa a una sola columna */
   .cards,
@@ -798,6 +886,8 @@ footer p {
     grid-template-columns: 1fr;
   }
 
+  /* Com que ara les columnes van una sota l'altra, els espais entre elles
+     es fan més petits (a l'ordinador eren de 70px i 70px) */
   .dues-columnes {
     gap: 30px;
   }
@@ -821,10 +911,14 @@ footer p {
   .consequencies {
     grid-template-columns: 1fr;
   }
+  /* Amb una sola columna, l'últim ja no ha d'ocupar 2 (grid-column: auto
+     torna al comportament normal) */
   .consequencies li:last-child {
     grid-column: auto;
   }
 
+  /* Treiem els marges laterals dels desplegables de la capçalera, que a
+     mòbil ja baixen de fila i ocupen poc */
   #desp-header-language,
   #desp-header-sobrenos {
     margin-left: 0;
@@ -834,6 +928,7 @@ footer p {
     gap: 10px;
   }
 
+  /* Menys espai a dalt i a baix de cada secció, i els costats tornen al 5% simple */
   section {
     padding: 56px 5%;
   }
@@ -857,6 +952,7 @@ footer p {
     justify-content: center;
   }
 
+  /* Títols una mica més petits perquè càpiguen bé a la pantalla */
   h2 {
     font-size: 1.9rem;
   }
